@@ -1,0 +1,16 @@
+server:
+  transport: streamable-http
+  port: 8080
+upstream:
+  base_url: http://127.0.0.1:8000
+authentication:
+  issuer: https://identity.example/
+  audience: https://retrieval.example/mcp
+tools:
+  search_knowledge: true
+  search_by_metadata: true
+  list_knowledge_sources: true
+  get_chunk: true
+  get_neighboring_chunks: true
+  get_document_sections: true
+  get_document_metadata: true
