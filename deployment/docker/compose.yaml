@@ -1,0 +1,34 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    volumes: [index:/qdrant/storage]
+  api:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    depends_on: [qdrant]
+    restart: on-failure:5
+    command: ["--profile", "configurations/qdrant.yaml", "serve", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      RETRIEVAL__INDEX__HOST: qdrant
+      RETRIEVAL__API__GRANTS: ${RETRIEVAL__API__GRANTS:?Set a JSON map of API grants}
+  mcp:
+    profiles: [mcp]
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+      args:
+        EXTRAS: --extra mcp
+    depends_on: [api]
+    command: ["--profile","configurations/mcp.yaml","mcp"]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      MCP__UPSTREAM__BASE_URL: http://api:8000
+      MCP__SERVER__HOST: 0.0.0.0
+      MCP__AUTHENTICATION__ISSUER: ${MCP__AUTHENTICATION__ISSUER:-}
+      MCP__AUTHENTICATION__AUDIENCE: ${MCP__AUTHENTICATION__AUDIENCE:-}
+      MCP__AUTHENTICATION__PUBLIC_KEY: ${MCP__AUTHENTICATION__PUBLIC_KEY:-}
+      MCP__AUTHENTICATION__UPSTREAM_TOKENS: ${MCP__AUTHENTICATION__UPSTREAM_TOKENS:-}
+volumes:
+  index: {}

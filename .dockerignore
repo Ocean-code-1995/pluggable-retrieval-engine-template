@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!packages/
+!packages/retrieval-contracts/**
+!src/
+!src/**
+!configurations/
+!configurations/**
+**/__pycache__/
+**/*.pyc
