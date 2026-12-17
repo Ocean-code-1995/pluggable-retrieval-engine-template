@@ -1,0 +1,9 @@
+embedding:
+  runtime: embedded
+  provider: local
+  model: local-hash
+index:
+  provider: memory
+search:
+  strategy: dense
+  min_score: 0.01
