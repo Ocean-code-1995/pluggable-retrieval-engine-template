@@ -1,0 +1,41 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+repos:
+  - repo: local
+    hooks:
+      - id: secrets
+        name: Detect secrets
+        entry: .venv/bin/python scripts/git/scan.py
+        language: system
+        stages: [pre-commit]
+        types: [file]
+        require_serial: true
+      - id: hygiene
+        name: Check staged whitespace and conflict markers
+        entry: git diff --cached --check
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: lint
+        name: Ruff lint
+        entry: .venv/bin/ruff check
+        language: system
+        types_or: [python, pyi]
+        stages: [pre-commit]
+      - id: format
+        name: Ruff format
+        entry: .venv/bin/ruff format --check
+        language: system
+        types_or: [python, pyi, markdown]
+        stages: [pre-commit]
+      - id: subject
+        name: Validate commit subject
+        entry: .venv/bin/python scripts/git/check_commit_message.py
+        language: system
+        stages: [commit-msg]
+      - id: push
+        name: Check code, contracts and skills
+        entry: make pre-push
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
