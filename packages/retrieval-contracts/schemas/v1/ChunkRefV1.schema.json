@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "citation_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Citation Id"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "source_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "chunk_id"
+  ],
+  "title": "ChunkRefV1",
+  "type": "object"
+}

@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "AgentResultMetadataV1": {
+      "additionalProperties": false,
+      "properties": {
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Cursor"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "returned": {
+          "title": "Returned",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "request_id",
+        "returned",
+        "truncated"
+      ],
+      "title": "AgentResultMetadataV1",
+      "type": "object"
+    },
+    "DocumentInfoV1": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "source_id": {
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "source_id",
+        "document_id"
+      ],
+      "title": "DocumentInfoV1",
+      "type": "object"
+    },
+    "SectionV1": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_id",
+        "heading",
+        "level",
+        "chunk_id"
+      ],
+      "title": "SectionV1",
+      "type": "object"
+    },
+    "SourceInfoV1": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "label"
+      ],
+      "title": "SourceInfoV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AgentResultMetadataV1"
+    },
+    "results": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SourceInfoV1"
+          },
+          {
+            "$ref": "#/$defs/DocumentInfoV1"
+          },
+          {
+            "$ref": "#/$defs/SectionV1"
+          }
+        ]
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "no_results",
+        "budget_exhausted"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "meta",
+    "results"
+  ],
+  "title": "CatalogResultV1",
+  "type": "object"
+}

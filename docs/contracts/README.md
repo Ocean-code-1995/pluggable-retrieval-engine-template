@@ -1,0 +1,11 @@
+# Wire contracts
+
+Build with `uv build --all-packages`. Install the exact artifact with `uv pip install dist/retrieval_contracts-1.0.0-py3-none-any.whl` in the producer environment. Pin its checksum in a deployment lockfile. Engine 0.1.0 declares contracts >=1.0,<2. The workspace pins 1.0.0. See the [package](../../packages/retrieval-contracts/README.md) and [JSON Schemas](../../packages/retrieval-contracts/schemas/v1).
+
+Use literal `"schema_version":"1.0"` on document and chunk records. The HTTP envelope is `{"chunks":[...]}` or `{"documents":[...]}`. See [three valid chunks](../../examples/data/chunks.json). A trusted connector scopes IDs. Supply a stable ID or a stable zero-based chunk_index within the document. Inserting a paragraph can change positional IDs, so prefer explicit keys or replace the entire document. Metadata supports extra JSON fields. Never include secrets. Authorized retrieval clients receive the metadata.
+
+`POST /v1/retrieve` accepts a query, optional source_id, top_k and equality filters combined with AND. The default limit is five. The upper bound is 100. Hits carry public IDs, one-based rank, content, source, metadata, citation and optional higher-is-better score. Dense scores use cosine, sparse scores use dot product and late interaction sums the best document token match for each query token. Hybrid fusion uses [reciprocal ranks](../theory/fusion/reciprocal-rank-fusion.md) with configurable weights and a default constant of 60. Compare scores within one profile. Metadata search omits similarity scores. Empty hits are a successful result.
+
+`POST /v1/context?budget=3000&markdown=true` selects whole passages and includes labels and separators in the budget. The default count is UTF-8 bytes. Inject the generator tokenizer into the Python builder for exact token counts. Treat passages as untrusted text. Resolve a citation with the returned source and chunk IDs and citation_id on the chunk endpoint.
+
+Schema validation cannot establish authorization, identity conflicts, revision currency or model token limits. Check these at ingestion. Test additions with strict 1.0 readers. For breaking changes introduce a new namespace, mapper and migration window. See the [API guide](../api.md#unversioned-json) for unversioned JSON.

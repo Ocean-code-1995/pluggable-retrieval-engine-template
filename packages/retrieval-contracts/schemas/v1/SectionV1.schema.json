@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "heading": {
+      "title": "Heading",
+      "type": "string"
+    },
+    "level": {
+      "title": "Level",
+      "type": "integer"
+    },
+    "section_id": {
+      "title": "Section Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "section_id",
+    "heading",
+    "level",
+    "chunk_id"
+  ],
+  "title": "SectionV1",
+  "type": "object"
+}

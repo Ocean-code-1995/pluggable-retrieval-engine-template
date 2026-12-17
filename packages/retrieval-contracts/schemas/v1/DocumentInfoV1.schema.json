@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "document_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Language"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "source_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    }
+  },
+  "required": [
+    "source_id",
+    "document_id"
+  ],
+  "title": "DocumentInfoV1",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Source Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "label"
+  ],
+  "title": "SourceInfoV1",
+  "type": "object"
+}

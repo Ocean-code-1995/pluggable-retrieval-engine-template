@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "Filters": {
+      "patternProperties": {
+        "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "filters": {
+      "$ref": "#/$defs/Filters"
+    },
+    "query": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Query",
+      "type": "string"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "top_k": {
+      "default": 5,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "RetrievalQueryV1",
+  "type": "object"
+}

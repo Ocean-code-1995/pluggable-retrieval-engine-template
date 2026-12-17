@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "citations": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Citations",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "token_count": {
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "text",
+    "citations",
+    "token_count",
+    "truncated"
+  ],
+  "title": "GenerationContextV1",
+  "type": "object"
+}

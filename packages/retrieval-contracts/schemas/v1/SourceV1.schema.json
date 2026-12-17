@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "connector": {
+      "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
+      "title": "Connector",
+      "type": "string"
+    },
+    "external_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "External Id",
+      "type": "string"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "uri": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uri"
+    }
+  },
+  "required": [
+    "connector",
+    "external_id"
+  ],
+  "title": "SourceV1",
+  "type": "object"
+}

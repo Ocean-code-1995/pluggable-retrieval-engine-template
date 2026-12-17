@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "level": {
+      "exclusiveMinimum": 0,
+      "title": "Level",
+      "type": "integer"
+    },
+    "text": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "level",
+    "text"
+  ],
+  "title": "HeaderV1",
+  "type": "object"
+}

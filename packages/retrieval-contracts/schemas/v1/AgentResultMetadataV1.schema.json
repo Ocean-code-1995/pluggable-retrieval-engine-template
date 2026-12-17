@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "next_cursor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Next Cursor"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "returned": {
+      "title": "Returned",
+      "type": "integer"
+    },
+    "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request_id",
+    "returned",
+    "truncated"
+  ],
+  "title": "AgentResultMetadataV1",
+  "type": "object"
+}

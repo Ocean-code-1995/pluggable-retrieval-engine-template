@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "acknowledged": {
+      "title": "Acknowledged",
+      "type": "integer"
+    },
+    "ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ids",
+      "type": "array"
+    },
+    "unchanged": {
+      "default": 0,
+      "title": "Unchanged",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "ids",
+    "acknowledged"
+  ],
+  "title": "WriteResultV1",
+  "type": "object"
+}
