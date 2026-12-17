@@ -1,0 +1,27 @@
+name: Commit convention
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    name: Check commit messages and title
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git show "$BASE:scripts/git/check_commit_message.py" > "$RUNNER_TEMP/validate.py"
+          python3 "$RUNNER_TEMP/validate.py" --subject="$TITLE"
+          python3 "$RUNNER_TEMP/validate.py" --range "$BASE" "$HEAD"

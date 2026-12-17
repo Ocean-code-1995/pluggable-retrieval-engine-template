@@ -1,0 +1,39 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Verify template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: make setup
+      - run: make ci
+      - run: make build
+      - name: Install release artifacts
+        run: |
+          uv venv /tmp/wheels --python 3.12
+          uv pip install --python /tmp/wheels/bin/python dist/*.whl httpx
+          cd /tmp
+          wheels/bin/python -c 'from retrieval_engine.sdk import RetrievalClient;from retrieval_contracts.v1 import ChunkV1'
+
+      - run: make docker-build
+      - name: Verify server persistence
+        run: |
+          docker run --detach --name vector-store --publish 127.0.0.1:6333:6333 qdrant/qdrant:v1.20.1
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
+          make ingest PROFILE=configurations/qdrant.yaml
+          docker restart vector-store
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
+          make search PROFILE=configurations/qdrant.yaml | grep -q '"id": "c0"'
