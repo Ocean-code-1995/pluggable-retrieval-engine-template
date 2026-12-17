@@ -1,0 +1,15 @@
+depth: 20
+constant: 60
+experiments:
+  - {name: "01", sources: [bge.dense]}
+  - {name: "02", sources: [bge.sparse]}
+  - {name: "03", sources: [bge.multivector]}
+  - {name: "04", sources: [bge.dense, bge.sparse]}
+  - {name: "05", sources: [bge.dense, bge.multivector]}
+  - {name: "06", sources: [bge.sparse, bge.multivector]}
+  - {name: "07", sources: [bge.dense, bge.sparse, bge.multivector]}
+  - {name: "08", sources: [vago.multivector]}
+  - {name: "09", sources: [bge.dense, vago.multivector]}
+  - {name: "10", sources: [bge.sparse, vago.multivector]}
+  - {name: "11", sources: [bge.dense, bge.sparse, vago.multivector]}
+  - {name: "12", sources: [bm25]}
