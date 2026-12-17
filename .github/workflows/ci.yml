@@ -32,8 +32,8 @@ jobs:
       - name: Verify server persistence
         run: |
           docker run --detach --name vector-store --publish 127.0.0.1:6333:6333 qdrant/qdrant:v1.20.1
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
           make ingest PROFILE=configurations/qdrant.yaml
           docker restart vector-store
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:6333/readyz
           make search PROFILE=configurations/qdrant.yaml | grep -q '"id": "c0"'
