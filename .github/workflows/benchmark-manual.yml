@@ -1,0 +1,40 @@
+name: Manual model benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        type: choice
+        options: [northstar, northstar_advanced]
+        required: true
+      reviewed_models:
+        type: boolean
+        description: I reviewed the pinned model code and approve model downloads and CPU inference
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/main' && inputs.reviewed_models
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: |
+          make setup
+          make setup EMBEDDING=bge
+          make setup EMBEDDING=vago
+      - env:
+          DATASET: ${{ inputs.dataset }}
+          RETRIEVAL__EMBEDDING__TRUST_REMOTE_CODE: "true"
+          RETRIEVAL__EMBEDDING__DEVICE: cpu
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+        run: make benchmark-suite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-results
+          path: storage/benchmarks/*/comparison.csv
+          if-no-files-found: error
