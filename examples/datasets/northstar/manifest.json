@@ -1,0 +1,39 @@
+{
+  "name": "northstar",
+  "organization": "Northstar Industries",
+  "version": "1.0.0",
+  "description": "Northstar Industries synthetic staff manuals and product catalog",
+  "synthetic": true,
+  "languages": [
+    "en",
+    "de"
+  ],
+  "contract_version": "1.0",
+  "documents": {
+    "directory": "documents",
+    "format": "docx",
+    "files": {
+      "employee_handbook.docx": "en",
+      "travel_policy.docx": "en",
+      "it_security_policy.docx": "en",
+      "product_catalog.docx": "de",
+      "remote_work_policy.docx": "en"
+    }
+  },
+  "processed": {
+    "documents": "processed/documents.json",
+    "chunks": "processed/chunks.json",
+    "chunks_jsonl": "processed/chunks.jsonl"
+  },
+  "preprocessing": {
+    "strategy": "paragraph",
+    "version": "1.0",
+    "max_tokens": 48,
+    "tokenizer": "unicode-words-v1",
+    "overlap": 0
+  },
+  "evaluation": {
+    "queries": "evaluation/queries.json",
+    "relevance": "evaluation/relevance.json"
+  }
+}

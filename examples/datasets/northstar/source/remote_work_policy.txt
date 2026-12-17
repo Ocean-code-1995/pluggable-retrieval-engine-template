@@ -1,0 +1,33 @@
+Remote Work Policy
+# Weekly arrangements
+## Eligibility
+Employees may work remotely up to three days per week after completing their first month. Agree on a regular schedule with your manager and record it in the team calendar.
+## Shared office days
+Teams select one common office day each week for planning and mentoring. Your team lead announces any change to that day at least one week in advance.
+## Availability
+The core hours in the employee handbook apply on remote days. Keep your calendar current and tell your team when a home appointment affects your availability.
+## Changing your schedule
+Send a schedule change to your manager by noon on the preceding Friday. Check who will cover any work that requires someone to be physically present.
+# Home equipment
+## Equipment allowance
+The home office equipment allowance is EUR 350 once every three years. Request approval through the equipment portal before buying a monitor, chair or external keyboard.
+## Standard equipment
+|Item|Responsible team
+|Laptop and charger|IT service desk
+|External monitor|Workplace services
+|Office chair|Facilities desk
+## Delivery
+Choose a delivery day when you can receive the equipment in person. Workplace services sends the tracking number to your company mailbox.
+## Connecting from home
+Use the VPN procedure in the IT Security Guide to reach internal systems. Keep company equipment separate from devices shared with other members of your household.
+# International remote work
+## Request window
+Submit a request to work abroad at least six weeks before departure. People Operations must confirm the arrangement in writing before you travel.
+## Duration
+Approved international remote work is limited to 20 working days per calendar year. Travel days count toward this limit if you perform work on those days.
+## Request details
+- List each country and the dates you intend to work there.
+- Describe the local working hours and the overlap with your team.
+- Identify the equipment and systems you need during the stay.
+## Changes during the stay
+If your return date changes, tell People Operations and your manager before the approved period ends. Wait for written confirmation before extending the arrangement.

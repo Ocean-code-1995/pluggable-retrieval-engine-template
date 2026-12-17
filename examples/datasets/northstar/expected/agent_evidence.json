@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "status": "success",
+  "results": [
+    {
+      "citation_id": "c796deb235cc86daa36ebaa3eb3acd734e2b5888eb66a9721c64a388038018c5",
+      "chunk_id": "employee-handbook-annual-leave-001",
+      "document_id": "employee-handbook",
+      "content": "Employment Conditions\nAnnual Leave\nAll full-time employees are entitled to 30 days of paid annual leave per calendar year.",
+      "rank": 1,
+      "source": {
+        "source_id": "northstar",
+        "document_id": "employee-handbook",
+        "revision": "1.0.0",
+        "title": "Employee Handbook",
+        "language": "en",
+        "section": "Employment Conditions > Annual Leave",
+        "page": null
+      }
+    }
+  ],
+  "meta": {
+    "request_id": "example-tool-call",
+    "returned": 1,
+    "truncated": false,
+    "next_cursor": null
+  }
+}

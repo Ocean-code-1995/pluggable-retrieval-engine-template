@@ -1,0 +1,32 @@
+Produktkatalog
+# Messgeräte
+## Atlas Mini
+Der Atlas Mini misst die Raumtemperatur in kleinen Lagerräumen. Der interne Speicher fasst 8.000 Messwerte. Über die USB-Schnittstelle lassen sich die Daten als CSV-Datei exportieren.
+## Atlas Pro
+Der Atlas Pro erfasst Temperatur und Luftfeuchtigkeit. Sein Speicher fasst 32.000 Messwerte. Das Gerät überträgt die Daten über WLAN an die Basisstation.
+## Modellvergleich
+|Modell|Batterielaufzeit
+|Atlas Mini|12 Monate
+|Atlas Pro|18 Monate
+## Auswahlhilfe
+Für einen einzelnen Raum ohne Netzwerkanschluss eignet sich der Atlas Mini. Wer mehrere Räume zentral überwachen möchte, kann bis zu zwölf Geräte der Serie Atlas Pro mit einer Basisstation verbinden.
+# Zubehör
+## Basisstation
+Die Basisstation Bridge B2 benötigt einen kabelgebundenen Netzwerkanschluss. Die Statusanzeige leuchtet dauerhaft grün, sobald die erste Übertragung abgeschlossen ist.
+## Wandhalterung
+Die Wandhalterung Clip C4 passt zu beiden Atlas-Modellen. Im Lieferumfang sind zwei Schrauben und eine Bohrschablone enthalten.
+## Transportkoffer
+Im Transportkoffer Case T6 finden sechs Messgeräte und eine Basisstation Platz. Für USB-Kabel ist ein separates Fach im Deckel vorgesehen.
+## Lieferumfang prüfen
+- Vergleichen Sie die Artikelnummer mit dem Lieferschein.
+- Prüfen Sie die Gehäuse auf Transportschäden.
+- Bewahren Sie die Seriennummern für spätere Rückfragen auf.
+# Bestellung und Service
+## Ersatzteile
+Für die Bestellung eines Ersatzteils benötigt der Kundendienst die Seriennummer des Messgeräts und die Artikelnummer des Bauteils. Beide Angaben stehen auf der Unterseite des Geräts.
+## Kalibrierung
+Wir empfehlen eine Kalibrierung alle 24 Monate. Der Prüfbericht enthält die Seriennummer, das Prüfdatum und die Abweichung für jeden Messpunkt.
+## Leihgeräte
+Während der Kalibrierung können Sie ein Leihgerät reservieren. Melden Sie den Bedarf mindestens sieben Werktage vor dem gewünschten Termin beim Kundendienst an.
+## Rücksendung
+Fordern Sie vor dem Versand eine Rücksendenummer an. Entfernen Sie die Wandhalterung und legen Sie eine Kopie des Prüfauftrags in den Transportkoffer.

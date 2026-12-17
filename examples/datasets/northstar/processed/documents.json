@@ -1,0 +1,87 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "employee-handbook",
+    "content": "Employment Conditions\n\nWorking Hours\n\nThe standard working week consists of 40 hours, distributed across five working days from Monday to Friday.\n\nEmployees may choose their starting time between 7:00 AM and 10:00 AM. Everyone must be available during core hours from 10:00 AM to 3:00 PM in their team’s time zone.\n\nAnnual Leave\n\nAll full-time employees are entitled to 30 days of paid annual leave per calendar year.\n\nSubmit leave requests at least ten working days in advance through the employee self-service portal. Wait for your manager to approve the dates before booking travel.\n\nTeam calendar\n\nOnce your manager approves a request, mark the dates as unavailable on the team calendar. Give the colleague covering your work a list of open decisions and the people waiting for them.\n\nJoining a team\n\nFirst morning\n\nMeet your onboarding partner at the reception desk at 9:00 AM on your first day. Bring the invitation from People Operations so reception can locate your visitor record.\n\nBuilding access\n\nThe facilities desk issues permanent badges on the second floor. To replace a missing badge, call the desk and ask staff to deactivate the old one before issuing a replacement.\n\nFirst week checklist\n\nConfirm your preferred name and team in the staff directory.\n\nSchedule a planning session with your manager by Friday.\n\nChoose a regular time for a weekly check-in with your onboarding partner.\n\nWho can help\n\nQuestion: Desk allocation; Contact: Facilities desk\n\nQuestion: Contract details; Contact: People Operations\n\nQuestion: Project priorities; Contact: Team lead\n\nLearning and development\n\nTraining allowance\n\nEach employee has an annual training budget of EUR 900. Books, course fees and professional examinations qualify. Unused funds expire on 31 December.\n\nCourse approval\n\nBefore you enroll, send your manager a short note describing the skill you want to learn. Explain how you will use it in a current project and attach the course schedule. Include the total fee and any time you need away from the team. If the event requires travel, submit the travel request separately so the project owner can review the cost of the trip.\n\nSharing what you learned\n\nReserve fifteen minutes at the next team meeting to show colleagues one technique you tried. Add your notes to the team library along with the course title and date.\n\nStudy groups\n\nThe learning coordinator matches employees who are preparing for the same examination. Groups meet on the first Wednesday of each month.",
+    "source": {
+      "connector": "northstar",
+      "external_id": "employee-handbook",
+      "uri": "documents/employee_handbook.docx",
+      "revision": "1.0.0"
+    },
+    "metadata": {
+      "document": "employee_handbook.docx",
+      "title": "Employee Handbook",
+      "language": "en",
+      "header_hierarchy": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "travel-policy",
+    "content": "Booking a trip\n\nApproval\n\nObtain written approval from the project owner before booking a business trip. Include the destination, business purpose, estimated total cost and project code.\n\nRail travel\n\nChoose second-class rail for journeys of up to four hours. Reserve a seat when the journey includes a scheduled customer call so you can select a suitable carriage.\n\nAccommodation\n\nThe hotel limit is EUR 160 per night including taxes. If the only available room exceeds the limit, obtain an exception from Finance before confirming the reservation.\n\nBooking checklist\n\nSave the approved itinerary in the travel portal.\n\nCheck the cancellation deadline on the reservation.\n\nGive the host your expected arrival time.\n\nExpenses on the road\n\nDaily meals\n\nThe daily meal allowance is EUR 42 for a full travel day. Deduct any meals supplied by the hotel or event organizer using the amounts below.\n\nProvided meal: Breakfast; Deduction: EUR 8\n\nProvided meal: Lunch; Deduction: EUR 14\n\nProvided meal: Dinner; Deduction: EUR 20\n\nLocal transport\n\nUse public transport where available. For a taxi after the final train, attach the fare receipt and record the time the last train departed.\n\nCurrency conversion\n\nFor a purchase in a foreign currency, attach the card statement showing the amount in euros. For cash purchases, use the travel portal rate for the purchase date.\n\nClaiming reimbursement\n\nSubmission deadline\n\nSubmit your expense report within 14 calendar days of returning home. Create a separate report for each trip and use the project code from the approved itinerary.\n\nMissing receipts\n\nIf you lose a receipt, request a copy from the vendor first. When a copy is unavailable, submit a signed declaration that lists the date, amount and business purpose.\n\nPayment schedule\n\nFinance pays approved claims on the second and fourth Thursday of each month. The travel portal shows the scheduled payment date after review.\n\nReturned claims\n\nOpen the reviewer’s comment and correct the flagged item in the original claim. Resubmitting the same claim keeps its attachments and approval history together.",
+    "source": {
+      "connector": "northstar",
+      "external_id": "travel-policy",
+      "uri": "documents/travel_policy.docx",
+      "revision": "1.0.0"
+    },
+    "metadata": {
+      "document": "travel_policy.docx",
+      "title": "Business Travel Policy",
+      "language": "en",
+      "header_hierarchy": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "it-security-policy",
+    "content": "Account access\n\nPasswords\n\nChoose a unique passphrase of at least 16 characters for your staff account. Store it in the approved password manager. The service desk will never ask you to read it aloud.\n\nSign-in verification\n\nRegister two security keys when you activate your account. Keep the spare key in a separate location so you can still sign in if the primary key is missing.\n\nUnexpected prompts\n\nReject any sign-in request you did not initiate. Report the time of the request and the account name to the security desk.\n\nAccount recovery\n\nIf you lose both keys, contact the service desk for an identity check. A team lead cannot authorize a replacement key on your behalf.\n\nNetwork connections\n\nVPN access\n\nTo reach the corporate network remotely, open the Northstar Connect VPN client and select the Staff gateway. Sign in with your staff account and confirm the request with your security key.\n\nConnection problems\n\nIf the VPN disconnects repeatedly, record the error code shown in the client. Include the gateway name and local time when you open a service ticket.\n\nGuest network\n\nVisitors can request a guest network code at reception. Each code expires after eight hours. A guest connection does not provide access to internal file shares.\n\nBefore leaving the office\n\nCheck that the client lists the Staff gateway.\n\nConfirm that your security key works.\n\nSave the service desk number in your phone.\n\nHandling equipment\n\nLost devices\n\nReport a missing company laptop to the security desk immediately. Give the asset number and last known location. The desk will confirm when the device has been locked.\n\nSoftware updates\n\nInstall routine system updates within five working days of the notification. Save your work before restarting and check the update history afterwards.\n\nEquipment returns\n\nTake the device and all accessories to the service counter. Keep the return receipt until the asset register shows that the transfer is complete.\n\nService locations\n\nService: Hardware returns; Location: West lobby\n\nService: Replacement keys; Location: Identity desk\n\nService: Visitor access; Location: Main reception",
+    "source": {
+      "connector": "northstar",
+      "external_id": "it-security-policy",
+      "uri": "documents/it_security_policy.docx",
+      "revision": "1.0.0"
+    },
+    "metadata": {
+      "document": "it_security_policy.docx",
+      "title": "IT Security Guide",
+      "language": "en",
+      "header_hierarchy": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "product-catalog",
+    "content": "Messgeräte\n\nAtlas Mini\n\nDer Atlas Mini misst die Raumtemperatur in kleinen Lagerräumen. Der interne Speicher fasst 8.000 Messwerte. Über die USB-Schnittstelle lassen sich die Daten als CSV-Datei exportieren.\n\nAtlas Pro\n\nDer Atlas Pro erfasst Temperatur und Luftfeuchtigkeit. Sein Speicher fasst 32.000 Messwerte. Das Gerät überträgt die Daten über WLAN an die Basisstation.\n\nModellvergleich\n\nModell: Atlas Mini; Batterielaufzeit: 12 Monate\n\nModell: Atlas Pro; Batterielaufzeit: 18 Monate\n\nAuswahlhilfe\n\nFür einen einzelnen Raum ohne Netzwerkanschluss eignet sich der Atlas Mini. Wer mehrere Räume zentral überwachen möchte, kann bis zu zwölf Geräte der Serie Atlas Pro mit einer Basisstation verbinden.\n\nZubehör\n\nBasisstation\n\nDie Basisstation Bridge B2 benötigt einen kabelgebundenen Netzwerkanschluss. Die Statusanzeige leuchtet dauerhaft grün, sobald die erste Übertragung abgeschlossen ist.\n\nWandhalterung\n\nDie Wandhalterung Clip C4 passt zu beiden Atlas-Modellen. Im Lieferumfang sind zwei Schrauben und eine Bohrschablone enthalten.\n\nTransportkoffer\n\nIm Transportkoffer Case T6 finden sechs Messgeräte und eine Basisstation Platz. Für USB-Kabel ist ein separates Fach im Deckel vorgesehen.\n\nLieferumfang prüfen\n\nVergleichen Sie die Artikelnummer mit dem Lieferschein.\n\nPrüfen Sie die Gehäuse auf Transportschäden.\n\nBewahren Sie die Seriennummern für spätere Rückfragen auf.\n\nBestellung und Service\n\nErsatzteile\n\nFür die Bestellung eines Ersatzteils benötigt der Kundendienst die Seriennummer des Messgeräts und die Artikelnummer des Bauteils. Beide Angaben stehen auf der Unterseite des Geräts.\n\nKalibrierung\n\nWir empfehlen eine Kalibrierung alle 24 Monate. Der Prüfbericht enthält die Seriennummer, das Prüfdatum und die Abweichung für jeden Messpunkt.\n\nLeihgeräte\n\nWährend der Kalibrierung können Sie ein Leihgerät reservieren. Melden Sie den Bedarf mindestens sieben Werktage vor dem gewünschten Termin beim Kundendienst an.\n\nRücksendung\n\nFordern Sie vor dem Versand eine Rücksendenummer an. Entfernen Sie die Wandhalterung und legen Sie eine Kopie des Prüfauftrags in den Transportkoffer.",
+    "source": {
+      "connector": "northstar",
+      "external_id": "product-catalog",
+      "uri": "documents/product_catalog.docx",
+      "revision": "1.0.0"
+    },
+    "metadata": {
+      "document": "product_catalog.docx",
+      "title": "Produktkatalog",
+      "language": "de",
+      "header_hierarchy": []
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "remote-work-policy",
+    "content": "Weekly arrangements\n\nEligibility\n\nEmployees may work remotely up to three days per week after completing their first month. Agree on a regular schedule with your manager and record it in the team calendar.\n\nShared office days\n\nTeams select one common office day each week for planning and mentoring. Your team lead announces any change to that day at least one week in advance.\n\nAvailability\n\nThe core hours in the employee handbook apply on remote days. Keep your calendar current and tell your team when a home appointment affects your availability.\n\nChanging your schedule\n\nSend a schedule change to your manager by noon on the preceding Friday. Check who will cover any work that requires someone to be physically present.\n\nHome equipment\n\nEquipment allowance\n\nThe home office equipment allowance is EUR 350 once every three years. Request approval through the equipment portal before buying a monitor, chair or external keyboard.\n\nStandard equipment\n\nItem: Laptop and charger; Responsible team: IT service desk\n\nItem: External monitor; Responsible team: Workplace services\n\nItem: Office chair; Responsible team: Facilities desk\n\nDelivery\n\nChoose a delivery day when you can receive the equipment in person. Workplace services sends the tracking number to your company mailbox.\n\nConnecting from home\n\nUse the VPN procedure in the IT Security Guide to reach internal systems. Keep company equipment separate from devices shared with other members of your household.\n\nInternational remote work\n\nRequest window\n\nSubmit a request to work abroad at least six weeks before departure. People Operations must confirm the arrangement in writing before you travel.\n\nDuration\n\nApproved international remote work is limited to 20 working days per calendar year. Travel days count toward this limit if you perform work on those days.\n\nRequest details\n\nList each country and the dates you intend to work there.\n\nDescribe the local working hours and the overlap with your team.\n\nIdentify the equipment and systems you need during the stay.\n\nChanges during the stay\n\nIf your return date changes, tell People Operations and your manager before the approved period ends. Wait for written confirmation before extending the arrangement.",
+    "source": {
+      "connector": "northstar",
+      "external_id": "remote-work-policy",
+      "uri": "documents/remote_work_policy.docx",
+      "revision": "1.0.0"
+    },
+    "metadata": {
+      "document": "remote_work_policy.docx",
+      "title": "Remote Work Policy",
+      "language": "en",
+      "header_hierarchy": []
+    }
+  }
+]

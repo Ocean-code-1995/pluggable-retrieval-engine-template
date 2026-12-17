@@ -1,0 +1,33 @@
+IT Security Guide
+# Account access
+## Passwords
+Choose a unique passphrase of at least 16 characters for your staff account. Store it in the approved password manager. The service desk will never ask you to read it aloud.
+## Sign-in verification
+Register two security keys when you activate your account. Keep the spare key in a separate location so you can still sign in if the primary key is missing.
+## Unexpected prompts
+Reject any sign-in request you did not initiate. Report the time of the request and the account name to the security desk.
+## Account recovery
+If you lose both keys, contact the service desk for an identity check. A team lead cannot authorize a replacement key on your behalf.
+# Network connections
+## VPN access
+To reach the corporate network remotely, open the Northstar Connect VPN client and select the Staff gateway. Sign in with your staff account and confirm the request with your security key.
+## Connection problems
+If the VPN disconnects repeatedly, record the error code shown in the client. Include the gateway name and local time when you open a service ticket.
+## Guest network
+Visitors can request a guest network code at reception. Each code expires after eight hours. A guest connection does not provide access to internal file shares.
+## Before leaving the office
+- Check that the client lists the Staff gateway.
+- Confirm that your security key works.
+- Save the service desk number in your phone.
+# Handling equipment
+## Lost devices
+Report a missing company laptop to the security desk immediately. Give the asset number and last known location. The desk will confirm when the device has been locked.
+## Software updates
+Install routine system updates within five working days of the notification. Save your work before restarting and check the update history afterwards.
+## Equipment returns
+Take the device and all accessories to the service counter. Keep the return receipt until the asset register shows that the transfer is complete.
+## Service locations
+|Service|Location
+|Hardware returns|West lobby
+|Replacement keys|Identity desk
+|Visitor access|Main reception

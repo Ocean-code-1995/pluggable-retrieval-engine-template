@@ -1,0 +1,32 @@
+Business Travel Policy
+# Booking a trip
+## Approval
+Obtain written approval from the project owner before booking a business trip. Include the destination, business purpose, estimated total cost and project code.
+## Rail travel
+Choose second-class rail for journeys of up to four hours. Reserve a seat when the journey includes a scheduled customer call so you can select a suitable carriage.
+## Accommodation
+The hotel limit is EUR 160 per night including taxes. If the only available room exceeds the limit, obtain an exception from Finance before confirming the reservation.
+## Booking checklist
+- Save the approved itinerary in the travel portal.
+- Check the cancellation deadline on the reservation.
+- Give the host your expected arrival time.
+# Expenses on the road
+## Daily meals
+The daily meal allowance is EUR 42 for a full travel day. Deduct any meals supplied by the hotel or event organizer using the amounts below.
+|Provided meal|Deduction
+|Breakfast|EUR 8
+|Lunch|EUR 14
+|Dinner|EUR 20
+## Local transport
+Use public transport where available. For a taxi after the final train, attach the fare receipt and record the time the last train departed.
+## Currency conversion
+For a purchase in a foreign currency, attach the card statement showing the amount in euros. For cash purchases, use the travel portal rate for the purchase date.
+# Claiming reimbursement
+## Submission deadline
+Submit your expense report within 14 calendar days of returning home. Create a separate report for each trip and use the project code from the approved itinerary.
+## Missing receipts
+If you lose a receipt, request a copy from the vendor first. When a copy is unavailable, submit a signed declaration that lists the date, amount and business purpose.
+## Payment schedule
+Finance pays approved claims on the second and fourth Thursday of each month. The travel portal shows the scheduled payment date after review.
+## Returned claims
+Open the reviewer’s comment and correct the flagged item in the original claim. Resubmitting the same claim keeps its attachments and approval history together.

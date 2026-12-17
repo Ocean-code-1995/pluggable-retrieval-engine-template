@@ -1,0 +1,297 @@
+[
+  {
+    "query_id": "q001",
+    "query": "How many days of paid annual leave do full-time employees receive?",
+    "expected_answer": "30 days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q002",
+    "query": "When should I submit a leave request?",
+    "expected_answer": "ten working days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q003",
+    "query": "How long is the standard working week?",
+    "expected_answer": "40 hours",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q004",
+    "query": "Can I start work at 9:30 AM?",
+    "expected_answer": "Yes, between 7 AM and 10 AM",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q005",
+    "query": "What is the annual training budget?",
+    "expected_answer": "EUR 900",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q006",
+    "query": "Where do I meet my onboarding partner?",
+    "expected_answer": "reception desk",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q007",
+    "query": "Who handles desk allocation?",
+    "expected_answer": "Facilities desk",
+    "language": "en",
+    "category": "factual",
+    "filters": {
+      "language": "en"
+    }
+  },
+  {
+    "query_id": "q008",
+    "query": "Wie viele Urlaubstage bekomme ich in Vollzeit?",
+    "expected_answer": "30 Tage",
+    "language": "de",
+    "category": "cross_language"
+  },
+  {
+    "query_id": "q009",
+    "query": "When do study groups meet?",
+    "expected_answer": "first Wednesday of each month",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q010",
+    "query": "Who approves a business trip?",
+    "expected_answer": "project owner",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q011",
+    "query": "What is the hotel limit per night including taxes?",
+    "expected_answer": "EUR 160",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q012",
+    "query": "How much is the full daily meal allowance?",
+    "expected_answer": "EUR 42",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q013",
+    "query": "What is the deduction for a provided lunch?",
+    "expected_answer": "EUR 14",
+    "language": "en",
+    "category": "table",
+    "filters": {
+      "language": "en"
+    }
+  },
+  {
+    "query_id": "q014",
+    "query": "What should I do about missing receipts?",
+    "expected_answer": "request a copy from the vendor",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q015",
+    "query": "What is the expense report submission deadline?",
+    "expected_answer": "14 calendar days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q016",
+    "query": "When are approved claims paid?",
+    "expected_answer": "second and fourth Thursday",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q017",
+    "query": "Which class should I book for a three-hour train ride?",
+    "expected_answer": "second class",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q018",
+    "query": "What is the minimum staff passphrase length?",
+    "expected_answer": "16 characters",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q019",
+    "query": "How many security keys should I register?",
+    "expected_answer": "two",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q020",
+    "query": "Which VPN gateway do I select for remote access?",
+    "expected_answer": "Staff gateway",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q021",
+    "query": "When does a guest network code expire?",
+    "expected_answer": "eight hours",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q022",
+    "query": "Where do I report a missing company laptop?",
+    "expected_answer": "security desk",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q023",
+    "query": "How quickly must I install routine system updates?",
+    "expected_answer": "five working days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q024",
+    "query": "Where do I return hardware?",
+    "expected_answer": "West lobby",
+    "language": "en",
+    "category": "table"
+  },
+  {
+    "query_id": "q025",
+    "query": "Wie viele Messwerte speichert der Atlas Mini?",
+    "expected_answer": "8.000",
+    "language": "de",
+    "category": "factual"
+  },
+  {
+    "query_id": "q026",
+    "query": "Welche Messgrößen erfasst der Atlas Pro?",
+    "expected_answer": "Temperatur und Luftfeuchtigkeit",
+    "language": "de",
+    "category": "factual"
+  },
+  {
+    "query_id": "q027",
+    "query": "Wie lange hält die Batterie des Atlas Pro?",
+    "expected_answer": "18 Monate",
+    "language": "de",
+    "category": "table",
+    "filters": {
+      "language": "de"
+    }
+  },
+  {
+    "query_id": "q028",
+    "query": "Wie oft wird eine Kalibrierung empfohlen?",
+    "expected_answer": "alle 24 Monate",
+    "language": "de",
+    "category": "factual"
+  },
+  {
+    "query_id": "q029",
+    "query": "Wie viele Messgeräte passen in den Transportkoffer?",
+    "expected_answer": "sechs",
+    "language": "de",
+    "category": "factual"
+  },
+  {
+    "query_id": "q030",
+    "query": "Which wall mount fits both Atlas models?",
+    "expected_answer": "Clip C4",
+    "language": "en",
+    "category": "cross_language",
+    "filters": {
+      "language": "de"
+    }
+  },
+  {
+    "query_id": "q031",
+    "query": "Wann muss ich ein Leihgerät reservieren?",
+    "expected_answer": "mindestens sieben Werktage vorher",
+    "language": "de",
+    "category": "factual"
+  },
+  {
+    "query_id": "q032",
+    "query": "How many days per week may I work remotely?",
+    "expected_answer": "three days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q033",
+    "query": "What is the home office equipment allowance?",
+    "expected_answer": "EUR 350",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q034",
+    "query": "Who supplies office chairs?",
+    "expected_answer": "Facilities desk",
+    "language": "en",
+    "category": "table",
+    "filters": {
+      "language": "en"
+    }
+  },
+  {
+    "query_id": "q035",
+    "query": "How far ahead should I request work abroad?",
+    "expected_answer": "six weeks",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q036",
+    "query": "How many days can I work abroad each year?",
+    "expected_answer": "20 working days",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q037",
+    "query": "When is the deadline to change my remote schedule?",
+    "expected_answer": "noon on the preceding Friday",
+    "language": "en",
+    "category": "factual"
+  },
+  {
+    "query_id": "q038",
+    "query": "Does the company provide childcare?",
+    "expected_answer": null,
+    "language": "en",
+    "category": "unanswerable"
+  },
+  {
+    "query_id": "q039",
+    "query": "What is the cafeteria menu?",
+    "expected_answer": null,
+    "language": "en",
+    "category": "unanswerable"
+  },
+  {
+    "query_id": "q040",
+    "query": "Gibt es einen Zuschuss zum Fitnessstudio?",
+    "expected_answer": null,
+    "language": "de",
+    "category": "unanswerable"
+  }
+]
