@@ -8,41 +8,11 @@ Start with Python 3.12, uv and GNU Make. The default demo uses deterministic wor
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Inputs["Prepare knowledge"]
-        Source["Documents or product records"] --> Producer["External processor or connector"]
-        Producer --> Contract["Versioned Pydantic contracts"]
-    end
-    subgraph Access["Choose an interface"]
-        Agent["Agent clients"] --> MCP["Read-only MCP gateway"]
-        MCP --> SDK["Python HTTP SDK"]
-        SDK --> REST["FastAPI and scoped grants"]
-        Local["CLI or Python library"]
-    end
-    subgraph Engine["Retrieval engine"]
-        Write["Validate, split documents and upsert"]
-        Query["Scope, filter and rank"]
-        Encode["Embedding adapters"]
-        Index[("Memory or Qdrant")]
-        Rank["Single ranking or rank fusion"]
-        Output["Citations and budgeted context"]
-        Write -->|passages| Encode
-        Query -->|query| Encode
-        Encode -->|vectors| Index
-        Index -->|candidate lists| Rank
-        Rank --> Output
-    end
-    Contract -->|JSON or JSONL| Local
-    Contract -->|JSON batches| REST
-    Local --> Write
-    REST --> Write
-    REST --> Query
-    Local --> Query
-    Output --> Consumer["Application, generator or agent"]
-```
+![Ingestion and search use a shared vector index to return ranked passages and citations](assets/README/architecture.png)
 
-The diagram follows indexed text search. Metadata lookup and document navigation read the index directly. The MCP gateway exposes only read tools. Data producers use the write API, CLI or library. See [module boundaries and retriever composition](docs/architecture/overview.md).
+[Edit the architecture diagram in Excalidraw](assets/README/architecture.excalidraw) · [Module boundaries and retriever composition](docs/architecture/overview.md)
+
+Prepared passages and queries use the same embedding space for each retrieval signal. Metadata lookup and document navigation read the index directly. The MCP gateway exposes only read tools. Data producers use the write API, CLI or library.
 
 ## Feature guide
 
