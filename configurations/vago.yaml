@@ -1,0 +1,14 @@
+embedding:
+  runtime: embedded
+  provider: sentence_transformers_multivector
+  model: VAGOsolutions/SauerkrautLM-MoEdernColBERT-115M
+  revision: 66380d2ade3b5027bba83bdcdba052d0bb86dcdb
+  dimension: 128
+  trust_remote_code: false
+  representations: [multivector]
+index:
+  provider: qdrant
+  collection: multivector
+  comparator: max_sim
+search:
+  strategy: colbert
