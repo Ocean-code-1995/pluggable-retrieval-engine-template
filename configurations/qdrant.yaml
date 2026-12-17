@@ -1,0 +1,5 @@
+index:
+  provider: qdrant
+  collection: demo
+search:
+  min_score: 0.01
