@@ -26,6 +26,7 @@ def benchmark():
         y = 139 + 59 * i
         c.text(33, y + 25, f"{row[1].strip()}   {label}", 17, INK, "start")
         for j, raw in enumerate([row[5].strip(), row[7].strip()]):
+            raw = raw.removeprefix("**").removesuffix("**")
             x = 217 + j * 335
             fraction = float(raw.rstrip("%")) / (100 if j == 0 else 1)
             c.box(x, y, 210, 35)

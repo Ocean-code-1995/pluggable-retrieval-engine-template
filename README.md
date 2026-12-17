@@ -115,6 +115,8 @@ For an agent that reads **three passages**, [BGE-M3 dense and sparse plus VAGO m
 
 These are synthetic CPU results. [Northstar](examples/datasets/northstar/README.md) has 81 passages and 37 answerable questions. [Advanced](examples/datasets/northstar_advanced/generate.py) has 1,000 short passages and 180 answerable questions, including 60 cross-language searches and 40 requiring both document versions. Recall averages the fraction of relevant passages found per question. A question with two relevant passages can score at most 50% at rank one.
 
+**Bold** marks the highest score in each column, including ties.
+
 | Run | Retrieval signals | Northstar recall@1 | Advanced recall@1 | Advanced recall@3 | Advanced recall@5 | Advanced nDCG@10 |
 |---|---|---:|---:|---:|---:|---:|
 | 01 | BGE dense | 97.3% | 80.3% | 98.1% | 98.9% | 0.9585 |
@@ -123,20 +125,22 @@ These are synthetic CPU results. [Northstar](examples/datasets/northstar/README.
 | 04 | BGE dense + sparse | 83.8% | 79.4% | 96.4% | 99.4% | 0.9560 |
 | 05 | BGE dense + multivector | 97.3% | 82.2% | 98.3% | 99.4% | 0.9681 |
 | 06 | BGE sparse + multivector | 81.1% | 80.6% | 94.7% | 98.6% | 0.9564 |
-| 07 | BGE dense + sparse + multivector | 89.2% | 82.8% | 98.3% | 100.0% | 0.9712 |
-| 08 | VAGO multivector | 100.0% | 86.1% | 97.5% | 97.8% | 0.9775 |
-| 09 | BGE dense + VAGO | 100.0% | 86.1% | 98.9% | 98.9% | 0.9863 |
+| 07 | BGE dense + sparse + multivector | 89.2% | 82.8% | 98.3% | **100.0%** | 0.9712 |
+| 08 | VAGO multivector | **100.0%** | **86.1%** | 97.5% | 97.8% | 0.9775 |
+| 09 | BGE dense + VAGO | **100.0%** | **86.1%** | 98.9% | 98.9% | **0.9863** |
 | 10 | BGE sparse + VAGO | 83.8% | 78.9% | 98.3% | 99.4% | 0.9552 |
-| 11 | BGE dense + sparse + VAGO | 91.9% | 85.0% | 100.0% | 100.0% | 0.9820 |
+| 11 | BGE dense + sparse + VAGO | 91.9% | 85.0% | **100.0%** | **100.0%** | 0.9820 |
 | 12 | BM25 | 75.7% | 43.9% | 69.2% | 93.1% | 0.7363 |
 
 **Abstention remains unsolved.** Every configuration returned a hit on all 23 unsupported questions across the two sets. An agent should check whether the evidence supports an answer. Calibrate rejection on held-out examples before relying on scores.
 
 The [12 experiments](evaluation/suites/embedding_comparison.yaml) used exact in-memory scoring, up to 20 candidates per signal and equal-weight reciprocal rank fusion with constant 60. Each neural model encoded the corpus and questions once. The suite reused those rankings across combinations. These measurements cover the individual workers on an Apple Silicon CPU. Mixed-model service latency and networked Qdrant performance remain unmeasured.
 
+**Bold** marks the lower time or memory use in each column.
+
 | Advanced worker | Load | Build index | Median query | p95 query | Peak process memory |
 |---|---:|---:|---:|---:|---:|
-| BGE-M3 with all three outputs | 3.32 s | 27.17 s | 98.0 ms | 103.9 ms | 2.07 GiB |
-| VAGO multivector | 2.99 s | 41.34 s | 88.4 ms | 93.0 ms | 1.05 GiB |
+| BGE-M3 with all three outputs | 3.32 s | **27.17 s** | 98.0 ms | 103.9 ms | 2.07 GiB |
+| VAGO multivector | **2.99 s** | 41.34 s | **88.4 ms** | **93.0 ms** | **1.05 GiB** |
 
 See [benchmark instructions and configuration](docs/benchmarks.md) to reproduce the runs, change weights, or compare the shared and separate Qdrant layouts.
