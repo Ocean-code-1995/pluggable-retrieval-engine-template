@@ -1,0 +1,20 @@
+embedding:
+  runtime: composite
+  layout: separate
+  components:
+    - provider: flag_embedding
+      model: BAAI/bge-m3
+      revision: 5617a9f61b028005a4858fdac845db406aefb181
+      dimension: 1024
+      representations: [dense, sparse]
+    - provider: sentence_transformers_multivector
+      model: VAGOsolutions/SauerkrautLM-MoEdernColBERT-115M
+      revision: 66380d2ade3b5027bba83bdcdba052d0bb86dcdb
+      dimension: 128
+      representations: [multivector]
+index:
+  provider: qdrant
+  collection: mixed
+search:
+  strategy: hybrid
+  candidate_depth: 20
