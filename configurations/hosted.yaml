@@ -1,0 +1,8 @@
+embedding:
+  runtime: hosted
+  endpoint: https://inference.example/v1/
+  model: example-dense
+  revision: example-revision
+  dimension: 1536
+  tokenizer: cl100k_base
+  representations: [dense]
