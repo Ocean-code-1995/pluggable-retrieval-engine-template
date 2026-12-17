@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img"><title>Three rankings, one vote per list and passage</title><desc>Read each column from rank 1 to rank 3. Colors follow passages through the rankings.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="360.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Three rankings, one vote per list and passage</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Read each column from rank 1 to rank 3. Colors follow passages through the rankings.</text>
+<text x="178.00" y="118.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Dense</text>
+<text x="54.00" y="169.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">1</text>
+<rect x="106.00" y="139.00" width="144.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="178.00" y="169.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">A</text>
+<text x="54.00" y="235.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">2</text>
+<rect x="106.00" y="205.00" width="144.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="178.00" y="235.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">B</text>
+<text x="54.00" y="301.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">3</text>
+<rect x="106.00" y="271.00" width="144.00" height="46.00" rx="7" fill="#af4816"/>
+<text x="178.00" y="301.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">C</text>
+<text x="350.00" y="118.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Sparse</text>
+<rect x="278.00" y="139.00" width="144.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="350.00" y="169.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">A</text>
+<rect x="278.00" y="205.00" width="144.00" height="46.00" rx="7" fill="#af4816"/>
+<text x="350.00" y="235.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">C</text>
+<rect x="278.00" y="271.00" width="144.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="350.00" y="301.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">B</text>
+<text x="522.00" y="118.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">MaxSim</text>
+<rect x="450.00" y="139.00" width="144.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="522.00" y="169.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">B</text>
+<rect x="450.00" y="205.00" width="144.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="522.00" y="235.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">A</text>
+<rect x="450.00" y="271.00" width="144.00" height="46.00" rx="7" fill="#af4816"/>
+<text x="522.00" y="301.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">C</text>
+<text x="782.00" y="118.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Fused</text>
+<rect x="710.00" y="139.00" width="144.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="782.00" y="169.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">A</text>
+<rect x="710.00" y="205.00" width="144.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="782.00" y="235.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">B</text>
+<rect x="710.00" y="271.00" width="144.00" height="46.00" rx="7" fill="#af4816"/>
+<text x="782.00" y="301.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">C</text>
+<text x="651.00" y="208.00" fill="#00766c" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">RRF</text>
+<line x1="619.00" y1="228.00" x2="685.00" y2="228.00" stroke="#00766c" stroke-width="3" stroke-linecap="round"/>
+<line x1="675.00" y1="220.00" x2="685.00" y2="228.00" stroke="#00766c" stroke-width="3" stroke-linecap="round"/>
+<line x1="675.00" y1="236.00" x2="685.00" y2="228.00" stroke="#00766c" stroke-width="3" stroke-linecap="round"/>
+</svg>

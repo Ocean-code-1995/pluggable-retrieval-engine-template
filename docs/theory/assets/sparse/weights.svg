@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="305" viewBox="0 0 900 305" role="img"><title>Repeated IDs share a vocabulary coordinate</title><desc>Each bar shows one positive projection. ID 7 keeps the larger of its two values.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="305.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Repeated IDs share a vocabulary coordinate</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Each bar shows one positive projection. ID 7 keeps the larger of its two values.</text>
+<text x="35.00" y="137.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Position 1     ID 7</text>
+<rect x="220.00" y="112.00" width="391.30" height="36.00" rx="7" fill="#00766c"/>
+<text x="631.30" y="137.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.86</text>
+<text x="714.00" y="137.00" fill="#00766c" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Keep</text>
+<text x="35.00" y="199.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Position 2     ID 9</text>
+<rect x="220.00" y="174.00" width="136.50" height="36.00" rx="7" fill="#325ca7"/>
+<text x="376.50" y="199.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.30</text>
+<text x="714.00" y="199.00" fill="#00766c" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Keep</text>
+<text x="35.00" y="261.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">Position 3     ID 7</text>
+<rect x="220.00" y="236.00" width="364.00" height="36.00" rx="7" fill="#c1d9d7"/>
+<text x="604.00" y="261.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.80</text>
+<text x="714.00" y="261.00" fill="#af4816" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Discard</text>
+</svg>

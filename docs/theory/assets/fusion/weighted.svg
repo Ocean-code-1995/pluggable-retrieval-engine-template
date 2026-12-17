@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="342" viewBox="0 0 900 342" role="img"><title>A fourfold token weight changes the winner</title><desc>Segments show contributions rounded to five decimals. Totals use full precision.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="342.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">A fourfold token weight changes the winner</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Segments show contributions rounded to five decimals. Totals use full precision.</text>
+<rect x="105.00" y="99.00" width="15.00" height="15.00" rx="7" fill="#00766c"/>
+<text x="130.00" y="113.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Dense</text>
+<rect x="313.00" y="99.00" width="15.00" height="15.00" rx="7" fill="#325ca7"/>
+<text x="338.00" y="113.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Sparse</text>
+<rect x="521.00" y="99.00" width="15.00" height="15.00" rx="7" fill="#af4816"/>
+<text x="546.00" y="113.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">MaxSim × 4</text>
+<text x="54.00" y="167.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">A</text>
+<rect x="101.00" y="137.00" width="101.28" height="46.00" rx="4" fill="#00766c"/>
+<text x="152.64" y="166.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01639</text>
+<rect x="204.28" y="137.00" width="101.28" height="46.00" rx="4" fill="#325ca7"/>
+<text x="255.92" y="166.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01639</text>
+<rect x="307.56" y="137.00" width="404.45" height="46.00" rx="4" fill="#af4816"/>
+<text x="510.78" y="166.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.06452</text>
+<text x="797.00" y="167.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">0.097303</text>
+<text x="54.00" y="231.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">B</text>
+<rect x="101.00" y="201.00" width="99.61" height="46.00" rx="4" fill="#00766c"/>
+<text x="151.81" y="230.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01613</text>
+<rect x="202.61" y="201.00" width="98.00" height="46.00" rx="4" fill="#325ca7"/>
+<text x="252.61" y="230.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01587</text>
+<rect x="302.61" y="201.00" width="411.11" height="46.00" rx="4" fill="#af4816"/>
+<text x="509.17" y="230.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.06557</text>
+<text x="797.00" y="231.00" fill="#00766c" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">0.097576</text>
+<text x="54.00" y="295.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500">C</text>
+<rect x="101.00" y="265.00" width="98.00" height="46.00" rx="4" fill="#00766c"/>
+<text x="151.00" y="294.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01587</text>
+<rect x="201.00" y="265.00" width="99.61" height="46.00" rx="4" fill="#325ca7"/>
+<text x="251.81" y="294.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.01613</text>
+<rect x="302.61" y="265.00" width="398.00" height="46.00" rx="4" fill="#af4816"/>
+<text x="502.61" y="294.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500">0.06349</text>
+<text x="797.00" y="295.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">0.095494</text>
+</svg>

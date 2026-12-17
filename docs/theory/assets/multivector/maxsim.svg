@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img"><title>MaxSim for passage A</title><desc>Teal cells mark the largest dot product in each query row. Add the three maxima.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="390.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">MaxSim for passage A</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Teal cells mark the largest dot product in each query row. Add the three maxima.</text>
+<text x="188.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">NX-100</text>
+<text x="307.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">V2</text>
+<text x="426.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">battery</text>
+<text x="545.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">12</text>
+<text x="664.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">hours</text>
+<text x="801.00" y="116.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Max</text>
+<text x="33.00" y="165.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">NX-100</text>
+<rect x="132.50" y="135.00" width="111.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="188.00" y="165.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.95</text>
+<rect x="251.50" y="135.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="307.00" y="165.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<rect x="370.50" y="135.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="426.00" y="165.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<rect x="489.50" y="135.00" width="111.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="545.00" y="165.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.00</text>
+<rect x="608.50" y="135.00" width="111.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="664.00" y="165.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.00</text>
+<text x="801.00" y="165.00" fill="#325ca7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">0.95</text>
+<text x="33.00" y="225.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">V2</text>
+<rect x="132.50" y="195.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="188.00" y="225.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<rect x="251.50" y="195.00" width="111.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="307.00" y="225.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.80</text>
+<rect x="370.50" y="195.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="426.00" y="225.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<rect x="489.50" y="195.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="545.00" y="225.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.20</text>
+<rect x="608.50" y="195.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="664.00" y="225.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<text x="801.00" y="225.00" fill="#325ca7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">0.80</text>
+<text x="33.00" y="285.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">battery</text>
+<rect x="132.50" y="255.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="188.00" y="285.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.10</text>
+<rect x="251.50" y="255.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="307.00" y="285.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.20</text>
+<rect x="370.50" y="255.00" width="111.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="426.00" y="285.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.90</text>
+<rect x="489.50" y="255.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="545.00" y="285.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.40</text>
+<rect x="608.50" y="255.00" width="111.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="664.00" y="285.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.30</text>
+<text x="801.00" y="285.00" fill="#325ca7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">0.90</text>
+<text x="450.00" y="359.00" fill="#00766c" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">0.95   +   0.80   +   0.90   =   2.65</text>
+</svg>

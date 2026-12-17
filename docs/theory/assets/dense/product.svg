@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img"><title>One query, three dot products</title><desc>Follow row B across the matrix. Each coordinate meets the corresponding query coordinate.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="360.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">One query, three dot products</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Follow row B across the matrix. Each coordinate meets the corresponding query coordinate.</text>
+<text x="216.00" y="113.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Passages  D</text>
+<text x="494.00" y="113.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Query</text>
+<text x="719.00" y="113.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Scores</text>
+<text x="51.00" y="159.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">A</text>
+<rect x="84.50" y="129.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="126.00" y="159.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.8</text>
+<rect x="174.50" y="129.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="216.00" y="159.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.6</text>
+<rect x="264.50" y="129.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="306.00" y="159.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.0</text>
+<rect x="449.00" y="129.00" width="90.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="494.00" y="159.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.8</text>
+<rect x="644.00" y="129.00" width="150.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="719.00" y="159.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">1.00</text>
+<text x="51.00" y="212.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">B</text>
+<rect x="84.50" y="182.00" width="83.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="126.00" y="212.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.6</text>
+<rect x="174.50" y="182.00" width="83.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="216.00" y="212.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.8</text>
+<rect x="264.50" y="182.00" width="83.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="306.00" y="212.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.0</text>
+<rect x="449.00" y="182.00" width="90.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="494.00" y="212.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.6</text>
+<rect x="644.00" y="182.00" width="150.00" height="46.00" rx="7" fill="#325ca7"/>
+<text x="719.00" y="212.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.96</text>
+<text x="51.00" y="265.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">C</text>
+<rect x="84.50" y="235.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="126.00" y="265.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.0</text>
+<rect x="174.50" y="235.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="216.00" y="265.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.0</text>
+<rect x="264.50" y="235.00" width="83.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="306.00" y="265.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">1.0</text>
+<rect x="449.00" y="235.00" width="90.00" height="46.00" rx="7" fill="#00766c"/>
+<text x="494.00" y="265.00" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0</text>
+<rect x="644.00" y="235.00" width="150.00" height="46.00" rx="7" fill="#e5edf5"/>
+<text x="719.00" y="265.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500">0.00</text>
+<text x="395.00" y="214.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="500">×</text>
+<text x="590.00" y="214.00" fill="#162d46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="500">=</text>
+<text x="450.00" y="329.00" fill="#325ca7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">B     0.6 × 0.8   +   0.8 × 0.6   +   0 × 0   =   0.96</text>
+</svg>

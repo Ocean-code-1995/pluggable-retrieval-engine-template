@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="389" viewBox="0 0 900 389" role="img"><title>Northstar Advanced   /   180 answerable questions</title><desc>Bars use the full 0–1 scale. Recall measures coverage and nDCG rewards early hits.</desc>
+<rect x="0.00" y="0.00" width="900.00" height="389.00" rx="14" fill="#f7fafc"/>
+<text x="32.00" y="42.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Northstar Advanced   /   180 answerable questions</text>
+<text x="32.00" y="72.00" fill="#4a6078" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Bars use the full 0–1 scale. Recall measures coverage and nDCG rewards early hits.</text>
+<text x="356.00" y="117.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">Recall @ 3</text>
+<text x="696.00" y="117.00" fill="#4a6078" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">nDCG @ 10</text>
+<text x="33.00" y="164.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">07   BGE triple</text>
+<rect x="217.00" y="139.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="217.00" y="139.00" width="206.43" height="35.00" rx="7" fill="#00766c"/>
+<text x="438.00" y="163.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">98.3%</text>
+<rect x="552.00" y="139.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="552.00" y="139.00" width="203.95" height="35.00" rx="7" fill="#325ca7"/>
+<text x="773.00" y="163.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">0.9712</text>
+<text x="33.00" y="223.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">08   VAGO</text>
+<rect x="217.00" y="198.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="217.00" y="198.00" width="204.75" height="35.00" rx="7" fill="#00766c"/>
+<text x="438.00" y="222.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">97.5%</text>
+<rect x="552.00" y="198.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="552.00" y="198.00" width="205.28" height="35.00" rx="7" fill="#325ca7"/>
+<text x="773.00" y="222.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">0.9775</text>
+<text x="33.00" y="282.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">09   Dense + VAGO</text>
+<rect x="217.00" y="257.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="217.00" y="257.00" width="207.69" height="35.00" rx="7" fill="#00766c"/>
+<text x="438.00" y="281.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">98.9%</text>
+<rect x="552.00" y="257.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="552.00" y="257.00" width="207.12" height="35.00" rx="7" fill="#325ca7"/>
+<text x="773.00" y="281.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">0.9863</text>
+<text x="33.00" y="341.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">11   Mixed triple</text>
+<rect x="217.00" y="316.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="217.00" y="316.00" width="210.00" height="35.00" rx="7" fill="#00766c"/>
+<text x="438.00" y="340.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">100.0%</text>
+<rect x="552.00" y="316.00" width="210.00" height="35.00" rx="7" fill="#e5edf5"/>
+<rect x="552.00" y="316.00" width="206.22" height="35.00" rx="7" fill="#325ca7"/>
+<text x="773.00" y="340.00" fill="#162d46" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500">0.9820</text>
+</svg>
