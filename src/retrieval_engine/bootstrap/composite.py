@@ -1,8 +1,12 @@
+"""Isolate incompatible model dependencies in dedicated worker processes."""
+
 import asyncio
 import json
 import sys
 
-from ..domain.embeddings.specification import CompositeSpec
+from ..config.embeddings.composite import Composite
+from ..config.embeddings.embedded import Embedded
+from ..domain.embeddings.specification import CompositeSpec, Vector
 from ..ports.embeddings.errors import EmbeddingError
 from .specification import specification
 
@@ -10,12 +14,14 @@ from .specification import specification
 class ModelProcess:
     """Serialize exchanges so cancelled reads cannot leak into subsequent requests."""
 
-    def __init__(self, settings):
+    def __init__(self, settings: Embedded) -> None:
+        """Prepare a lazy subprocess and a lock for its inference stream."""
         self.settings = settings
         self.lock = asyncio.Lock()
         self.process: asyncio.subprocess.Process | None = None
 
-    async def close(self):
+    async def close(self) -> None:
+        """Close the input stream and stop a worker that fails to exit promptly."""
         p, self.process = self.process, None
         if p and p.returncode is None:
             if p.stdin:
@@ -26,7 +32,8 @@ class ModelProcess:
                 p.kill()
                 await p.communicate()
 
-    async def exchange(self, texts, query):
+    async def exchange(self, texts: list[str], query: bool) -> list[dict[str, Vector]]:
+        """Exchange one JSON batch and recover integer sparse token identifiers."""
         if self.process is None:
             exe = {
                 "flag_embedding": ".venv-bge/bin/python",
@@ -59,7 +66,8 @@ class ModelProcess:
                 row["sparse"] = {int(k): v for k, v in row["sparse"].items()}
         return rows
 
-    async def encode(self, texts, query):
+    async def encode(self, texts: list[str], query: bool) -> list[dict[str, Vector]]:
+        """Serialize small batches and discard the worker after a failed exchange."""
         async with self.lock:
             try:
                 rows = []
@@ -78,13 +86,17 @@ class ModelProcess:
 
 
 class CompositeEncoder:
-    def __init__(self, settings):
+    """Coordinate one worker per embedding model for mixed retrieval."""
+
+    def __init__(self, settings: Composite) -> None:
+        """Resolve shared execution settings and combine worker specifications."""
         self.workers = [ModelProcess(c) for c in settings.resolved]
         self.specification = CompositeSpec(
             tuple(specification(c) for c in settings.resolved)
         )
 
-    async def encode(self, texts, *, query):
+    async def encode(self, texts: list[str], *, query: bool) -> list[dict[str, Vector]]:
+        """Merge concurrent worker outputs by input position and representation."""
         batches = await asyncio.gather(
             *(w.encode(texts, query) for w in self.workers), return_exceptions=True
         )
@@ -96,5 +108,6 @@ class CompositeEncoder:
             for rows in zip(*batches, strict=True)
         ]
 
-    async def close(self):
+    async def close(self) -> None:
+        """Shut down every model worker."""
         await asyncio.gather(*(w.close() for w in self.workers))

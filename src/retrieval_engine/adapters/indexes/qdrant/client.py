@@ -1,28 +1,69 @@
+"""Translate domain records and scoped vector queries into Qdrant operations."""
+
+from __future__ import annotations
+
 from dataclasses import asdict
+from typing import TYPE_CHECKING, Any, Self, cast
 
 from qdrant_client import AsyncQdrantClient
 from qdrant_client import models as m
 
 from ....domain.documents.chunk import Chunk
+from ....domain.embeddings.specification import (
+    CompositeSpec,
+    DenseVector,
+    EmbeddingSpec,
+    MultiVector,
+    Vector,
+)
+from ....domain.retrieval.query import RetrievalQuery
 from ....domain.retrieval.result import Hit
 from ....domain.retrieval.scoring import metrics
+from ....ports.storage.index import Record
+from .schema import CollectionSchema
+
+if TYPE_CHECKING:
+    from retrieval_engine.config.indexes.qdrant import Qdrant
 
 
-def payload_vector(mode, v):
+def passage(payload: dict[str, Any] | None) -> Chunk:
+    """Reconstruct a passage from a point requested with its full payload."""
+    if payload is None:
+        raise ValueError("missing_payload")
+    return Chunk(**payload)
+
+
+def payload_vector(mode: str, v: Vector) -> DenseVector | MultiVector | m.SparseVector:
+    """Convert sparse token maps into aligned Qdrant indices and weights."""
     if mode == "sparse":
+        if not isinstance(v, dict):
+            raise ValueError("invalid_sparse_vector")
         return m.SparseVector(indices=list(v), values=list(v.values()))
-    return v
+    return cast(DenseVector | MultiVector, v)
 
 
 class QdrantIndex:
-    settings: dict
+    """Implement persistent vector search and snapshot administration in Qdrant.
 
-    def __init__(self, client, name):
+    The engine opens the configured alias once and shares the client across
+    indexing, navigation and retrieval. The schema module defines named
+    vectors. Administration owns collection creation and alias changes.
+    """
+
+    settings: CollectionSchema
+
+    def __init__(self, client: AsyncQdrantClient, name: str) -> None:
+        """Bind operations to the selected alias or staging collection."""
         self.client = client
         self.name = name
 
     @classmethod
-    async def open(cls, s, spec):
+    async def open(cls, s: Qdrant, spec: EmbeddingSpec | CompositeSpec) -> Self:
+        """Open local or server storage and validate embedding compatibility.
+
+        Raises:
+            ValueError: If the existing schema fingerprint or alias is incompatible.
+        """
         client = (
             AsyncQdrantClient(path=s.path)
             if s.path
@@ -47,13 +88,15 @@ class QdrantIndex:
             await client.close()
             raise
 
-    async def fetch(self, keys):
+    async def fetch(self, keys: list[str]) -> list[Chunk]:
+        """Fetch existing passages by their namespaced storage keys."""
         points = await self.client.retrieve(
             self.name, ids=keys, with_payload=True, with_vectors=False
         )
-        return [Chunk(**p.payload) for p in points]
+        return [passage(p.payload) for p in points]
 
-    async def structure(self, sources):
+    async def structure(self, sources: tuple[str, ...]) -> tuple[bool, bool]:
+        """Report whether visible passages have ordering and heading metadata."""
         if not sources:
             return False, False
         scope = (
@@ -66,7 +109,8 @@ class QdrantIndex:
             ]
         )
 
-        async def exists(key):
+        async def exists(key: str) -> bool:
+            """Probe one metadata field within the caller's visible sources."""
             rows, _ = await self.client.scroll(
                 self.name,
                 limit=1,
@@ -85,18 +129,20 @@ class QdrantIndex:
 
         return await exists("chunk_index"), await exists("header_hierarchy")
 
-    async def scan(self):
+    async def scan(self) -> list[Chunk]:
+        """Scroll through all stored payloads without loading vectors."""
         out: list[Chunk] = []
         offset = None
         while True:
             points, offset = await self.client.scroll(
                 self.name, offset=offset, limit=256, with_vectors=False
             )
-            out.extend(Chunk(**p.payload) for p in points)
+            out.extend(passage(p.payload) for p in points)
             if offset is None:
                 return out
 
-    async def write(self, records, remove):
+    async def write(self, records: list[Record], remove: set[str]) -> None:
+        """Wait for named vector upserts before deleting obsolete points."""
         if records:
             await self.client.upsert(
                 self.name,
@@ -113,7 +159,20 @@ class QdrantIndex:
         if remove:
             await self.client.delete(self.name, list(remove), wait=True)
 
-    async def search(self, mode, vector, q):
+    async def search(self, mode: str, vector: Vector, q: RetrievalQuery) -> list[Hit]:
+        """Query a named vector with source restrictions applied before ranking.
+
+        Args:
+            mode: Configured representation name.
+            vector: Query embedding in the selected space.
+            q: Source scope, metadata constraints and result limit.
+
+        Returns:
+            Ranked passages with scores, or an empty list for an empty scope.
+
+        Raises:
+            ValueError: If the selected mode has no known similarity metric.
+        """
         if mode not in metrics:
             raise ValueError("unsupported_mode")
         conditions = [
@@ -136,9 +195,10 @@ class QdrantIndex:
             limit=q.top_k,
             with_payload=True,
         )
-        return [Hit(Chunk(**p.payload), p.score, metrics[mode]) for p in r.points]
+        return [Hit(passage(p.payload), p.score, metrics[mode]) for p in r.points]
 
-    async def rebuild(self, records):
+    async def rebuild(self, records: list[Record]) -> None:
+        """Stage and count a complete snapshot before publishing its alias."""
         from .administration import create, publish
 
         staged = await create(self.client, self.name, self.settings)
@@ -149,7 +209,8 @@ class QdrantIndex:
             raise ValueError("incomplete_rebuild")
         await publish(self.client, self.name, staged)
 
-    async def rollback(self):
+    async def rollback(self) -> int:
+        """Restore the rollback collection and return its exact point count."""
         from .administration import publish, targets
 
         target = (await targets(self.client)).get(self.name + "__rollback")
@@ -158,5 +219,6 @@ class QdrantIndex:
         await publish(self.client, self.name, target)
         return (await self.client.count(self.name, exact=True)).count
 
-    async def close(self):
+    async def close(self) -> None:
+        """Release the underlying Qdrant client."""
         await self.client.close()

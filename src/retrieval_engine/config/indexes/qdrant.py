@@ -1,3 +1,5 @@
+"""Validate connection and collection options for persistent vector storage."""
+
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -6,6 +8,8 @@ from ..base import Section
 
 
 class Qdrant(Section):
+    """Choose a Qdrant collection and local or network connection settings."""
+
     provider: Literal["qdrant"]
     path: str | None = None
     host: str = "localhost"

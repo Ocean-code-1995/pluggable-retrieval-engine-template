@@ -1,3 +1,5 @@
+"""Define deployment limits shared by network embedding providers."""
+
 from typing import Literal
 
 from pydantic import AnyHttpUrl, PositiveFloat, PositiveInt, SecretStr
@@ -6,6 +8,8 @@ from .embedded import Model
 
 
 class Network(Model):
+    """Limit request size, response size and duration for network inference."""
+
     model: str
     revision: str
     dimension: int
@@ -17,6 +21,8 @@ class Network(Model):
 
 
 class Remote(Network):
+    """Identify a remote embedding deployment with optional authentication."""
+
     runtime: Literal["remote"]
     provider: Literal["embedding_service"] = "embedding_service"
     api_key: SecretStr | None = None

@@ -1,11 +1,24 @@
+"""Adapt FlagEmbedding inference to the engine's named vector format."""
+
+from __future__ import annotations
+
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from FlagEmbedding import BGEM3FlagModel
 from huggingface_hub import snapshot_download
 
+from ....domain.embeddings.specification import Vector
+
+if TYPE_CHECKING:
+    from retrieval_engine.config.embeddings.embedded import Embedded
+
 
 class BGE:
-    def __init__(self, s):
+    """Produce BGE-M3 representations from one local model invocation."""
+
+    def __init__(self, s: Embedded) -> None:
+        """Resolve the pinned snapshot or local weights and initialize BGE-M3."""
         self.s = s
         path = (
             s.model
@@ -29,7 +42,8 @@ class BGE:
             devices=None if s.device == "auto" else s.device,
         )
 
-    def run(self, texts, query):
+    def run(self, texts: list[str], query: bool) -> list[dict[str, Vector]]:
+        """Check token limits and extract only the requested BGE signals."""
         if any(
             len(ids) > self.s.max_tokens
             for ids in self.model.tokenizer(texts, truncation=False)["input_ids"]

@@ -1,8 +1,14 @@
+"""Translate validated v1 inputs into transport-independent ingestion records."""
+
+from retrieval_contracts.v1.chunk import ChunkV1
+from retrieval_contracts.v1.document import DocumentV1
+
 from ...domain.documents.chunk import Chunk, digest
 from ...domain.documents.document import Document
 
 
-def to_chunk(record):
+def to_chunk(record: ChunkV1) -> Chunk:
+    """Map a validated passage and derive a stable positional ID when absent."""
     meta = record.metadata.model_dump(exclude_none=True, exclude_defaults=True)
     key = record.id
     if not key:
@@ -20,7 +26,8 @@ def to_chunk(record):
     )
 
 
-def to_document(doc) -> Document:
+def to_document(doc: DocumentV1) -> Document:
+    """Convert a wire document to the domain representation for splitting."""
     return Document(
         doc.id,
         doc.content,

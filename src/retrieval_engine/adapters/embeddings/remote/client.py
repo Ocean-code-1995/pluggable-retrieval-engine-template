@@ -1,11 +1,29 @@
+"""Connect the inference boundary to a versioned external model service."""
+
+from __future__ import annotations
+
 import asyncio
 import json
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any
 
 import httpx
+from httpx import AsyncBaseTransport
+
+from ....domain.embeddings.specification import Vector
+
+if TYPE_CHECKING:
+    from retrieval_engine.config.embeddings.hosted import Hosted
+    from retrieval_engine.config.embeddings.remote import Remote
 
 
 class RemoteClient:
-    def __init__(self, s, transport=None):
+    """Send bounded JSON requests to a separately deployed embedding model."""
+
+    def __init__(
+        self, s: Remote | Hosted, transport: AsyncBaseTransport | None = None
+    ) -> None:
+        """Configure the endpoint, credentials and timeout for one client."""
         self.settings = s
         headers = (
             {"Authorization": "Bearer " + s.api_key.get_secret_value()}
@@ -20,7 +38,8 @@ class RemoteClient:
             trust_env=False,
         )
 
-    async def request(self, path, payload):
+    async def request(self, path: str, payload: Mapping[str, object]) -> dict[str, Any]:
+        """Post a bounded payload with retries for transient inference failures."""
         body = json.dumps(payload, ensure_ascii=False).encode()
         if len(body) > self.settings.max_request_bytes:
             raise ValueError("input_too_large")
@@ -39,13 +58,19 @@ class RemoteClient:
                             if len(data) + len(part) > self.settings.max_response_bytes:
                                 raise ValueError("response_too_large")
                             data.extend(part)
-                        return json.loads(data)
+                        decoded = json.loads(data)
+                        if not isinstance(decoded, dict):
+                            raise ValueError("invalid_response")
+                        return decoded
             except httpx.TimeoutException:
                 if attempt == 2:
                     raise
             await asyncio.sleep(0.1 * (2**attempt))
 
-    async def encode(self, texts, query):
+        raise RuntimeError("retry_exhausted")
+
+    async def encode(self, texts: list[str], query: bool) -> list[dict[str, Vector]]:
+        """Verify the response model, revision and absence of truncation."""
         s = self.settings
         r = await self.request(
             "v1/embeddings",
@@ -66,5 +91,6 @@ class RemoteClient:
             raise ValueError("incompatible_response")
         return [{"dense": v} for v in r["vectors"]]
 
-    async def close(self):
+    async def close(self) -> None:
+        """Release pooled HTTP connections."""
         await self.http.aclose()

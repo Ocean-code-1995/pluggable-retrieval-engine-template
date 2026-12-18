@@ -1,11 +1,27 @@
+"""Translate embedding specifications into Qdrant collection parameters."""
+
 from dataclasses import asdict
+from typing import TypedDict
 
 from qdrant_client import models as m
 
 from ....domain.documents.chunk import digest
+from ....domain.embeddings.specification import (
+    CompositeSpec,
+    EmbeddingSpec,
+)
 
 
-def schema(spec):
+class CollectionSchema(TypedDict):
+    """Group Qdrant collection parameters and the embedding fingerprint."""
+
+    vectors_config: dict[str, m.VectorParams]
+    sparse_vectors_config: dict[str, m.SparseVectorParams]
+    metadata: dict[str, str]
+
+
+def schema(spec: EmbeddingSpec | CompositeSpec) -> CollectionSchema:
+    """Build named vector settings and fingerprint the active embedding space."""
     dense = {}
     sparse = {}
     for mode in spec.representations:

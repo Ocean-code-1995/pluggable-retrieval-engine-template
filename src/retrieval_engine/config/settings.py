@@ -1,4 +1,7 @@
+"""Check cross-component invariants when assembling an engine profile."""
+
 import math
+from typing import Self
 
 from pydantic import Field, model_validator
 
@@ -15,6 +18,8 @@ from .retrieval import Search
 
 
 class EngineSettings(Root):
+    """Validate index, embedding and retrieval compatibility before startup."""
+
     embedding: Composite | Embedded | Remote | Hosted = Field(
         default_factory=Embedded, discriminator="runtime"
     )
@@ -24,7 +29,8 @@ class EngineSettings(Root):
     api: API = API()
 
     @model_validator(mode="after")
-    def compatible(self):
+    def compatible(self) -> Self:
+        """Reject unsupported provider combinations and inconsistent search limits."""
         e = self.embedding
         for component in e.resolved if isinstance(e, Composite) else (e,):
             check_model(component)
@@ -75,7 +81,8 @@ class EngineSettings(Root):
         return self
 
 
-def check_model(e):
+def check_model(e: Embedded | Remote | Hosted) -> None:
+    """Check model-specific capabilities, precision and endpoint restrictions."""
     expected = set(e.representations)
     if not expected or not e.model.strip() or not e.revision.strip() or e.dimension < 1:
         raise ValueError("Invalid model settings")
