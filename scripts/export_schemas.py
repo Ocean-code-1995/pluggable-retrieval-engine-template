@@ -1,8 +1,11 @@
+"""Publish deterministic JSON Schemas from the v1 wire models."""
+
 import argparse
 import json
 from pathlib import Path
 
 import retrieval_contracts.v1 as models
+from pydantic import BaseModel
 
 root = Path(__file__).resolve().parents[1] / "packages/retrieval-contracts/schemas/v1"
 parser = argparse.ArgumentParser()
@@ -14,16 +17,18 @@ parser.add_argument(
 check = parser.parse_args().check
 expected = {}
 for name, model in vars(models).items():
-    if isinstance(model, type) and (
-        name.endswith("V1") or name.endswith("Request") or name == "PageInput"
+    if (
+        isinstance(model, type)
+        and issubclass(model, BaseModel)
+        and (name.endswith("V1") or name.endswith("Request") or name == "PageInput")
     ):
-        path = {
+        stem = {
             "DocumentV1": "document",
             "ChunkV1": "chunk",
             "IngestChunksRequest": "ingestion",
             "RetrievalResultV1": "retrieval_result",
         }.get(name, name)
-        expected[root / f"{path}.schema.json"] = (
+        expected[root / f"{stem}.schema.json"] = (
             json.dumps(model.model_json_schema(), indent=2, sort_keys=True) + "\n"
         )
 

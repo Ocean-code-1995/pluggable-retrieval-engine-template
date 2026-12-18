@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Describe a connector visible to the requesting agent.",
   "properties": {
     "label": {
       "title": "Label",

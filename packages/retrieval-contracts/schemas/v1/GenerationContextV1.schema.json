@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Return assembled evidence with citation targets and budget usage.",
   "properties": {
     "citations": {
       "additionalProperties": {

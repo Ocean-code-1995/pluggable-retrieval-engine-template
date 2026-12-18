@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Link a heading to the passage where its section begins.",
   "properties": {
     "chunk_id": {
       "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",

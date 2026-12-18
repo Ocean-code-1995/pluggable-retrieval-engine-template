@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Specify how much context to fetch around a passage.",
   "properties": {
     "after": {
       "default": 1,

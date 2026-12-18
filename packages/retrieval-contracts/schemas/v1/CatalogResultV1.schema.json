@@ -2,6 +2,7 @@
   "$defs": {
     "AgentResultMetadataV1": {
       "additionalProperties": false,
+      "description": "Report response limits and continuation state to the agent.",
       "properties": {
         "next_cursor": {
           "anyOf": [
@@ -38,6 +39,7 @@
     },
     "DocumentInfoV1": {
       "additionalProperties": false,
+      "description": "Return document attributes for agent navigation.",
       "properties": {
         "document_id": {
           "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
@@ -97,6 +99,7 @@
     },
     "SectionV1": {
       "additionalProperties": false,
+      "description": "Link a heading to the passage where its section begins.",
       "properties": {
         "chunk_id": {
           "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
@@ -127,6 +130,7 @@
     },
     "SourceInfoV1": {
       "additionalProperties": false,
+      "description": "Describe a connector visible to the requesting agent.",
       "properties": {
         "label": {
           "title": "Label",
@@ -147,6 +151,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Return a page of discovery or navigation records.",
   "properties": {
     "meta": {
       "$ref": "#/$defs/AgentResultMetadataV1"

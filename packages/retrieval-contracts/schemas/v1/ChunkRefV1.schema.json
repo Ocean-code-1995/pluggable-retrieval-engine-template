@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Locate a passage within its source and optionally check freshness.",
   "properties": {
     "chunk_id": {
       "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",

@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Report the identifiers and counts acknowledged by a write operation.",
   "properties": {
     "acknowledged": {
       "title": "Acknowledged",

@@ -20,6 +20,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Request a bounded search with optional source and metadata restrictions.",
   "properties": {
     "filters": {
       "$ref": "#/$defs/Filters"

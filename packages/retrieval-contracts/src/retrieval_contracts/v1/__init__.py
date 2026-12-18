@@ -1,3 +1,5 @@
+"""Export the public v1 ingestion, retrieval and agent contracts."""
+
 from .base import Strict as Strict
 from .base import Versioned as Versioned
 from .chunk import ChunkV1 as ChunkV1
