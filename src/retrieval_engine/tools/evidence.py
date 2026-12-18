@@ -1,9 +1,16 @@
+"""Project retrieval service responses into bounded agent-facing contracts."""
+
 import secrets
+from collections.abc import Callable
+from typing import Any
 
 import retrieval_contracts.v1 as v
 
+from .definitions import Definition
 
-def evidence(row):
+
+def evidence(row: object) -> v.EvidenceV1:
+    """Convert a ranked hit into citable evidence with a readable section path."""
     h = v.HitV1.model_validate(row)
     m = h.metadata
     source = v.EvidenceSourceV1(
@@ -26,7 +33,13 @@ def evidence(row):
     )
 
 
-def project(definition, data, budget, counter=lambda t: len(t.encode())):
+def project(
+    definition: Definition,
+    data: dict[str, Any],
+    budget: int,
+    counter: Callable[[str], int] = lambda t: len(t.encode()),
+) -> v.CatalogResultV1 | v.AgentSearchResultV1:
+    """Trim trailing records until the serialized tool envelope fits its budget."""
     rows = data.get("hits", data.get("results", [data]))
     cursor = data.get("next_cursor")
     meta = v.AgentResultMetadataV1(
@@ -35,11 +48,13 @@ def project(definition, data, budget, counter=lambda t: len(t.encode())):
         truncated=bool(cursor),
         next_cursor=cursor,
     )
-    output = definition.output(
-        schema_version="1.0",
-        status="success" if rows else "no_results",
-        results=rows if definition.catalog else list(map(evidence, rows)),
-        meta=meta,
+    output = definition.output.model_validate(
+        dict(
+            schema_version="1.0",
+            status="success" if rows else "no_results",
+            results=rows if definition.catalog else list(map(evidence, rows)),
+            meta=meta,
+        )
     )
     meta.returned = len(rows)
     while counter(output.model_dump_json()) > budget:

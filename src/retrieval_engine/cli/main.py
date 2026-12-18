@@ -1,10 +1,20 @@
+"""Expose local workflows and server entry points to shell users."""
+
+from __future__ import annotations
+
 import argparse
 import asyncio
 import json
+from argparse import Namespace
 from dataclasses import asdict
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ..bootstrap.engine import RetrievalEngine
 
 
-def main():
+def main() -> None:
+    """Dispatch the selected command after validating its configuration."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile")
     parser.add_argument("--env-file")
@@ -53,13 +63,14 @@ def main():
     asyncio.run(run(RetrievalEngine(settings), args))
 
 
-async def run(instance, args):
+async def run(instance: RetrievalEngine, args: Namespace) -> None:
+    """Run a local ingestion or retrieval command inside the engine lifetime."""
     from ..adapters.sources.files import records
     from ..domain.retrieval.query import RetrievalQuery
 
     async with instance as engine:
         if hasattr(args, "file"):
-            errors: list[dict] = []
+            errors: list[dict[str, str | int]] = []
             source = records(
                 args.file,
                 args.kind,

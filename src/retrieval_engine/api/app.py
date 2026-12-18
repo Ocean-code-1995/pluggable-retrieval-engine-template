@@ -1,19 +1,26 @@
+"""Compose the HTTP interface and manage its engine lifecycle."""
+
 import secrets
 import time
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from .access import engine, principal
+from ..bootstrap.engine import RetrievalEngine
+from .access import Principal, engine, principal
 from .routes import admin, browse, ingestion, retrieval
 
 
-def create_app(factory=None):
+def create_app(factory: Callable[[], RetrievalEngine] | None = None) -> FastAPI:
+    """Create an isolated API application with an optional engine factory."""
+
     @asynccontextmanager
-    async def lifespan(app):
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        """Open the engine and initialize the pagination signing key."""
         if factory is None:
             from ..bootstrap.engine import RetrievalEngine
 
@@ -31,7 +38,10 @@ def create_app(factory=None):
     app = FastAPI(title="Retrieval Engine", version="1.0", lifespan=lifespan)
 
     @app.middleware("http")
-    async def request_log(request: Request, call_next):
+    async def request_log(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        """Attach a request identifier and record latency without exposing errors."""
         request.state.id = secrets.token_hex(12)
         t = time.monotonic()
         try:
@@ -45,13 +55,15 @@ def create_app(factory=None):
         return response
 
     @app.exception_handler(LookupError)
-    async def missing(request, exc):
+    async def missing(request: Request, exc: Exception) -> JSONResponse:
+        """Hide missing resources behind a uniform response."""
         return JSONResponse({"detail": "not_found"}, 404)
 
     @app.exception_handler(ValueError)
     @app.exception_handler(ValidationError)
     @app.exception_handler(RequestValidationError)
-    async def invalid(request, exc):
+    async def invalid(request: Request, exc: Exception) -> JSONResponse:
+        """Return safe validation locations and recognized conflict codes."""
         fields = (
             [list(x["loc"]) for x in exc.errors()] if hasattr(exc, "errors") else []
         )
@@ -79,20 +91,25 @@ def create_app(factory=None):
             else 422,
         )
 
-    @app.get("/")
-    @app.get("/health/live")
-    async def live():
+    @app.get("/", response_model=None)
+    @app.get("/health/live", response_model=None)
+    async def live() -> dict[str, str]:
+        """Report process liveness independently of storage availability."""
         return {"status": "ok"}
 
-    @app.get("/health/ready")
-    async def ready(e=Depends(engine)):
-        if hasattr(e.index, "client"):
+    @app.get("/health/ready", response_model=None)
+    async def ready(e: RetrievalEngine = Depends(engine)) -> dict[str, str]:
+        """Probe the active collection when the backend exposes a client."""
+        if hasattr(e.index, "client") and hasattr(e.index, "name"):
             await e.index.client.get_collection(e.index.name)
         return {"status": "ready"}
 
-    @app.get("/info")
-    @app.get("/v1/info")
-    async def info(e=Depends(engine), user=Depends(principal)):
+    @app.get("/info", response_model=None)
+    @app.get("/v1/info", response_model=None)
+    async def info(
+        e: RetrievalEngine = Depends(engine), user: Principal = Depends(principal)
+    ) -> dict[str, object]:
+        """Describe search capabilities and navigation tools visible to this caller."""
         ordered, outlined = await e.index.structure(user.sources)
         tools = [
             "list_knowledge_sources",
