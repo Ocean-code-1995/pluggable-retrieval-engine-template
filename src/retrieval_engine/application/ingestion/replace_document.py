@@ -1,3 +1,5 @@
+"""Coordinate revision checks and encoding for whole-document writes."""
+
 from ...domain.documents.chunk import Chunk
 from ...ports.storage.index import DocumentReplacer
 from ..indexing.index_chunks import IndexChunks
@@ -8,7 +10,8 @@ async def replace_document(
     indexing: IndexChunks,
     chunks: list[Chunk],
     expected: str | None,
-):
+) -> None:
+    """Verify a single revision and unique positions before replacing a document."""
     revisions = {
         (
             c.namespace,

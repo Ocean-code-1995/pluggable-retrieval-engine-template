@@ -1,7 +1,22 @@
+"""Assemble generator input from ranked retrieval results and citation keys."""
+
+from collections.abc import Callable
+
 from ...domain.context.evidence import Context
+from ...domain.retrieval.result import RetrievalResult
 
 
-def build_context(result, budget, count=lambda t: len(t.encode()), markdown=False):
+def build_context(
+    result: RetrievalResult,
+    budget: int,
+    count: Callable[[str], int] = lambda t: len(t.encode()),
+    markdown: bool = False,
+) -> Context:
+    """Pack distinct cited passages into a budget, skipping oversized candidates.
+
+    The counter measures the complete assembled text including citation
+    markers and separators. By default the budget counts UTF-8 bytes.
+    """
     text = ""
     citations = {}
     seen = set()
