@@ -1,19 +1,33 @@
+"""Evaluate candidate replay by signal, language and question category."""
+
+from collections.abc import Mapping, Sequence
 from math import ceil
 from statistics import mean
 from time import perf_counter
+from typing import Any
 
+from evaluation.experiments.specification import Experiment
 from evaluation.metrics import metrics
+from retrieval_engine.domain.documents.chunk import Chunk
 from retrieval_engine.strategies.fusion.reciprocal_rank import ReciprocalRank
 
 
-def timing(samples):
+def timing(samples: Sequence[float]) -> dict[str, float | None]:
+    """Report nearest-rank latency percentiles and mean-based throughput."""
     return {
         f"p{p}_ms": sorted(samples)[ceil(len(samples) * p / 100) - 1]
         for p in (50, 95, 99)
     } | {"queries_per_second": 1000 / mean(samples) if any(samples) else None}
 
 
-def compare(experiment, constant, queries, rankings, by_key):
+def compare(
+    experiment: Experiment,
+    constant: int,
+    queries: list[dict[str, Any]],
+    rankings: Mapping[str, list[list[str]]],
+    by_key: Mapping[str, Chunk],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Replay stored candidate lists and separate quality from unsupported queries."""
     policy = ReciprocalRank(experiment.weights, constant)
     details = []
     times = []
@@ -43,7 +57,8 @@ def compare(experiment, constant, queries, rankings, by_key):
             )
         )
 
-    def average(rows):
+    def average(rows: list[dict[str, Any]]) -> dict[str, float]:
+        """Average per-question quality measures within an answerable group."""
         return (
             {key: mean(row["scores"][key] for row in rows) for key in rows[0]["scores"]}
             if rows

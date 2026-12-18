@@ -4,6 +4,7 @@
       "additionalProperties": {
         "$ref": "#/$defs/JsonValue"
       },
+      "description": "Carry ordering, heading paths and producer-specific passage annotations.",
       "properties": {
         "chunk_index": {
           "anyOf": [
@@ -166,6 +167,7 @@
     },
     "HeaderV1": {
       "additionalProperties": false,
+      "description": "Identify a heading by its level and visible text.",
       "properties": {
         "level": {
           "exclusiveMinimum": 0,
@@ -189,6 +191,7 @@
     "JsonValue": {},
     "SourceV1": {
       "additionalProperties": false,
+      "description": "Bind content to a connector namespace and external source identity.",
       "properties": {
         "connector": {
           "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
@@ -239,6 +242,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Carry a prepared passage with its document identity, provenance and position.",
   "properties": {
     "document_id": {
       "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",

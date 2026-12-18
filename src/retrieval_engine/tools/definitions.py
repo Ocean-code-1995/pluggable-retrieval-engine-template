@@ -1,17 +1,23 @@
+"""Declare the shared catalog used by Python agents and MCP discovery."""
+
 from dataclasses import dataclass
 
 import retrieval_contracts.v1 as v
+from retrieval_contracts.v1.base import Strict
 
 
 @dataclass(frozen=True)
 class Definition:
+    """Describe a tool's required scope, input contract and result category."""
+
     scope: str
-    input: type
+    input: type[Strict]
     description: str
     catalog: bool = False
 
     @property
-    def output(self):
+    def output(self) -> type[v.CatalogResultV1] | type[v.AgentSearchResultV1]:
+        """Select the response schema used for discovery and validation."""
         return v.CatalogResultV1 if self.catalog else v.AgentSearchResultV1
 
 

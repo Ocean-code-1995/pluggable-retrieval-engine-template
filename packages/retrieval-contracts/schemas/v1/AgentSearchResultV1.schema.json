@@ -2,6 +2,7 @@
   "$defs": {
     "AgentResultMetadataV1": {
       "additionalProperties": false,
+      "description": "Report response limits and continuation state to the agent.",
       "properties": {
         "next_cursor": {
           "anyOf": [
@@ -38,6 +39,7 @@
     },
     "EvidenceSourceV1": {
       "additionalProperties": false,
+      "description": "Describe where an agent can trace a cited passage.",
       "properties": {
         "document_id": {
           "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
@@ -121,6 +123,7 @@
     },
     "EvidenceV1": {
       "additionalProperties": false,
+      "description": "Preserve passage identity and provenance when projecting search hits.",
       "properties": {
         "chunk_id": {
           "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,255}$",
@@ -161,6 +164,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Deliver evidence and response metadata from a knowledge query.",
   "properties": {
     "meta": {
       "$ref": "#/$defs/AgentResultMetadataV1"

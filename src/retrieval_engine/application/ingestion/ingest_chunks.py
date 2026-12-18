@@ -1,4 +1,7 @@
+"""Coordinate validation, replay and mutation of source-scoped passages."""
+
 import asyncio
+from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass
 from itertools import batched
 
@@ -12,30 +15,64 @@ from .replace_document import replace_document
 
 @dataclass
 class Outcome:
+    """Report passage identifiers and changed versus unchanged counts."""
+
     ids: list[str]
     acknowledged: int
     unchanged: int
 
 
 class Ingest:
+    """Serialize mutations and detect conflicting identities before indexing."""
+
     def __init__(
         self,
         index: Index,
         encoder: Encoder,
         batch_size: int,
         deduplication: bool = True,
-    ):
+    ) -> None:
+        """Bind the storage and encoding ports to a shared batch policy."""
         self.deduplication = deduplication
         self.index = index
         self.indexing = IndexChunks(encoder, index, batch_size)
         self.batch = batch_size
         self.lock = asyncio.Lock()
 
-    async def stream(self, source: ChunkSource, *, validate=False):
+    async def stream(
+        self, source: ChunkSource, *, validate: bool = False
+    ) -> AsyncIterator[Outcome]:
+        """Yield a receipt for each bounded batch from the input connector.
+
+        Yields:
+            One outcome per processed batch. Earlier batches may already
+            be committed when a later batch fails.
+        """
         for batch in batched(source, self.batch):
             yield await self.execute(list(batch), validate=validate)
 
-    async def execute(self, chunks, *, validate=False, replace=False, expected=None):
+    async def execute(
+        self,
+        chunks: Iterable[Chunk],
+        *,
+        validate: bool = False,
+        replace: bool = False,
+        expected: str | None = None,
+    ) -> Outcome:
+        """Validate identities and apply one ingestion batch under the write lock.
+
+        Args:
+            chunks: Passages with connector-scoped identifiers.
+            validate: Encode ordinary upserts without persisting them.
+            replace: Use the document replacement capability.
+            expected: Prior revision required for replacement.
+
+        Returns:
+            Passage identifiers and counts for this batch.
+
+        Raises:
+            ValueError: For empty batches, conflicting identities or unsupported replacement.
+        """
         async with self.lock:
             incoming: dict[str, Chunk] = {}
             for c in chunks:
@@ -71,7 +108,8 @@ class Ingest:
                 len(incoming) - len(changed),
             )
 
-    async def delete(self, source, key, document=False):
+    async def delete(self, source: str, key: str, document: bool = False) -> int:
+        """Delete a passage or document within one connector and return its size."""
         async with self.lock:
             keys = {
                 c.key

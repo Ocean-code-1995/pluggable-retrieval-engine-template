@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Request a page of headings from a source document.",
   "properties": {
     "cursor": {
       "anyOf": [

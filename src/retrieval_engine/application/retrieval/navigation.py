@@ -1,7 +1,17 @@
+"""Navigate visible evidence without crossing source or revision boundaries."""
+
+from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
+
+from ...domain.documents.chunk import Chunk
 from ...domain.retrieval.scoring import matches
 
 
-def visible(rows, sources, filters=None):
+def visible(
+    rows: Iterable[Chunk],
+    sources: Collection[str],
+    filters: Mapping[str, object] | None = None,
+) -> list[Chunk]:
+    """Filter passages and sort by source, document, position and identifier."""
     return sorted(
         (c for c in rows if matches(c, sources, filters or {})),
         key=lambda c: (
@@ -13,7 +23,10 @@ def visible(rows, sources, filters=None):
     )
 
 
-def lookup(rows, key, revision, citation):
+def lookup(
+    rows: Iterable[Chunk], key: str, revision: str | None, citation: str | None
+) -> Chunk:
+    """Resolve a visible passage and reject stale revisions or citations."""
     for c in rows:
         if c.id == key:
             if (
@@ -27,7 +40,8 @@ def lookup(rows, key, revision, citation):
     raise LookupError
 
 
-def neighbors(rows, c, before, after):
+def neighbors(rows: Sequence[Chunk], c: Chunk, before: int, after: int) -> list[Chunk]:
+    """Return a window around a passage only when ordering is unambiguous."""
     group = [
         x
         for x in rows
@@ -42,7 +56,8 @@ def neighbors(rows, c, before, after):
     return group[max(0, n - before) : n + after + 1]
 
 
-def sections(rows):
+def sections(rows: Iterable[Chunk]) -> Iterator[dict[str, str | int]]:
+    """Yield each heading path once, anchored to its first visible passage."""
     seen = set()
     for c in rows:
         path = []

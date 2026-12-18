@@ -1,22 +1,27 @@
 """Build the optional synthetic fixtures from editable text outlines."""
 
 from io import BytesIO
+from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from docx import Document
+from docx.document import Document as WordDocument
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.oxml.xmlchemy import BaseOxmlElement
 from docx.shared import Inches, Pt, RGBColor
 
 
-def element(tag, **attrs):
+def element(tag: str, **attrs: str) -> BaseOxmlElement:
+    """Build a namespaced WordprocessingML element with string attributes."""
     node = OxmlElement("w:" + tag)
     for k, v in attrs.items():
         node.set(qn("w:" + k), v)
     return node
 
 
-def template(title, company, language, revision):
+def template(title: str, company: str, language: str, revision: str) -> WordDocument:
+    """Create the styled document and populate synthetic provenance."""
     doc = Document()
     doc.core_properties.author = company
     doc.core_properties.title = title
@@ -66,7 +71,8 @@ def template(title, company, language, revision):
     return doc
 
 
-def table(doc, rows):
+def table(doc: WordDocument, rows: list[list[str]]) -> None:
+    """Render an outline table with a repeating header row."""
     if len(rows) < 2 or any(len(row) != 2 for row in rows):
         raise ValueError("Tables need two columns, a header and at least one data row")
     numeric = all(any(c.isdigit() for c in row[1]) for row in rows[1:])
@@ -93,7 +99,10 @@ def table(doc, rows):
                 cell._tc.get_or_add_tcPr().append(element("shd", fill="DDE7EE"))
 
 
-def build(outline, destination, company, language, revision):
+def build(
+    outline: Path, destination: Path, company: str, language: str, revision: str
+) -> None:
+    """Convert an editable outline into a deterministically packaged Word file."""
     title, *lines = outline.read_text(encoding="utf-8").splitlines()
     doc = template(title, company, language, revision)
     first = True

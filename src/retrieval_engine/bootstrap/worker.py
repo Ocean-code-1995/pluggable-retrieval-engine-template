@@ -9,13 +9,14 @@ from ..config.embeddings.embedded import Embedded
 from .embeddings import build_encoder
 
 
-async def main():
+async def main() -> None:
+    """Serve newline-delimited inference requests inside a model environment."""
     with redirect_stdout(sys.stderr):
         encoder = build_encoder(Embedded.model_validate_json(sys.stdin.readline()))
         try:
             for line in sys.stdin:
                 try:
-                    reply = await encoder.encode(**json.loads(line))
+                    reply: object = await encoder.encode(**json.loads(line))
                 except ValueError as exc:
                     reply = {"error": str(exc)}
                 print(

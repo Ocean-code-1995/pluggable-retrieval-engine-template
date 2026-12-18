@@ -1,3 +1,5 @@
+"""Check storage parity for dense, sparse and token-level retrieval."""
+
 from dataclasses import replace
 
 import pytest
@@ -6,13 +8,14 @@ from retrieval_engine.adapters.indexes.memory import MemoryIndex
 from retrieval_engine.adapters.indexes.qdrant.client import QdrantIndex
 from retrieval_engine.config.indexes.qdrant import Qdrant
 from retrieval_engine.domain.documents.chunk import Chunk
-from retrieval_engine.domain.embeddings.specification import EmbeddingSpec
+from retrieval_engine.domain.embeddings.specification import EmbeddingSpec, Vector
 from retrieval_engine.domain.retrieval.query import RetrievalQuery
 
 
 @pytest.mark.parametrize("store", ["memory", "qdrant"])
-async def test_representations(store):
-    modes = {
+async def test_representations(store: str) -> None:
+    """Compare representation scores against the expected vector operations."""
+    modes: dict[str, Vector] = {
         "dense": [1.0, 0.0],
         "sparse": {3: 1.0},
         "multivector": [[1.0, 0.0], [0.0, 1.0]],

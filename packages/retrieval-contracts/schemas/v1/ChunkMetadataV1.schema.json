@@ -2,6 +2,7 @@
   "$defs": {
     "HeaderV1": {
       "additionalProperties": false,
+      "description": "Identify a heading by its level and visible text.",
       "properties": {
         "level": {
           "exclusiveMinimum": 0,
@@ -27,6 +28,7 @@
   "additionalProperties": {
     "$ref": "#/$defs/JsonValue"
   },
+  "description": "Carry ordering, heading paths and producer-specific passage annotations.",
   "properties": {
     "chunk_index": {
       "anyOf": [

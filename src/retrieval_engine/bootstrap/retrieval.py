@@ -1,6 +1,11 @@
+"""Assemble the configured ranking policy from encoder and storage ports."""
+
 from ..adapters.embeddings.views import Dense, Multi, Sparse
 from ..application.retrieval.retrieve import Retrieve
+from ..config.retrieval import Search
+from ..ports.embeddings.combined import Encoder
 from ..ports.retrieval.retriever import Retriever
+from ..ports.storage.index import VectorSearch
 from ..strategies.fusion.reciprocal_rank import ReciprocalRank
 from ..strategies.retrieval.hybrid import CombinedHybridRetriever
 from ..strategies.retrieval.vector import (
@@ -10,7 +15,8 @@ from ..strategies.retrieval.vector import (
 )
 
 
-def build_retrieval(search, encoder, index):
+def build_retrieval(search: Search, encoder: Encoder, index: VectorSearch) -> Retrieve:
+    """Compose the selected retrieval strategy with application query limits."""
     selected: Retriever
     match search.strategy:
         case "dense":

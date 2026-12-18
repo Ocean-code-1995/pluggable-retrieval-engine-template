@@ -1,9 +1,12 @@
+"""Protect client compatibility across ingestion and search."""
+
 from fastapi.testclient import TestClient
 
 from retrieval_engine.api.app import create_app
 
 
-def test_round_trip():
+def test_round_trip() -> None:
+    """Verify HTTP ingestion and retrieval through a complete round trip."""
     with TestClient(create_app()) as c:
         assert c.get("/openapi.json").status_code == 200
         payload = {

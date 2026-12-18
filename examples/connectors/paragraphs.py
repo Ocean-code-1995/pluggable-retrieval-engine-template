@@ -7,6 +7,7 @@ from retrieval_contracts.v1 import ChunkV1, SourceV1
 
 
 def fragments(paragraph: str, fits: Callable[[str], bool]) -> Iterator[str]:
+    """Yield a fitting paragraph intact or subdivide it by sentence and word."""
     if fits(paragraph):
         yield paragraph
         return
@@ -45,13 +46,19 @@ def prepare(
     count: Callable[[str], int],
     limit: int,
     tokenizer: str,
-):
+) -> Iterator[ChunkV1]:
+    """Preserve headings and split only paragraphs that exceed the token budget."""
     position = 0
     for headings, body in paragraphs:
         prefix = "".join(h + "\n" for h in headings)
         if count(prefix) >= limit:
             raise ValueError("heading_overflow")
-        for text in fragments(body, lambda value, p=prefix: count(p + value) <= limit):
+
+        def fits(value: str, heading: str = prefix) -> bool:
+            """Include the heading prefix when measuring a candidate fragment."""
+            return count(heading + value) <= limit
+
+        for text in fragments(body, fits):
             yield ChunkV1.model_validate(
                 dict(
                     schema_version="1.0",

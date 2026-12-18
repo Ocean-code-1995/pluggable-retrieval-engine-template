@@ -1,14 +1,29 @@
+"""Authenticate HTTP callers before exposing retrieval capabilities."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import jwt
 from mcp.server.auth.provider import AccessToken
 
+if TYPE_CHECKING:
+    from retrieval_engine.config.mcp import Auth
+
 
 class Verifier:
-    def __init__(self, auth):
+    """Validate MCP access tokens before delegating upstream requests."""
+
+    def __init__(self, auth: Auth) -> None:
+        """Bind the expected issuer, audience and subject credential mapping."""
         self.auth = auth
 
-    async def verify_token(self, token):
+    async def verify_token(self, token: str) -> AccessToken | None:
+        """Verify required claims and return access only for mapped subjects."""
         try:
             a = self.auth
+            if not a.public_key:
+                return None
             claims = jwt.decode(
                 token,
                 a.public_key,

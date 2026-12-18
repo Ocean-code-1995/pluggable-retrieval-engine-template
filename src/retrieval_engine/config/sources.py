@@ -1,12 +1,17 @@
+"""Resolve configuration precedence before Pydantic validation."""
+
 import json
 import os
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 
 import yaml
 from dotenv import dotenv_values
 
 
-def merge(current, extra):
+def merge(current: dict[str, Any], extra: Mapping[str, object]) -> dict[str, Any]:
+    """Merge nested values, resetting sections when the provider changes."""
     for key, value in extra.items():
         if isinstance(value, dict):
             old = current.get(key, {})
@@ -21,8 +26,9 @@ def merge(current, extra):
     return current
 
 
-def nested(items, prefix):
-    result: dict = {}
+def nested(items: Mapping[str, str | None], prefix: str) -> dict[str, Any]:
+    """Expand prefixed environment names into nested settings dictionaries."""
+    result: dict[str, Any] = {}
     for name, value in items.items():
         if not name.startswith(prefix):
             continue
@@ -36,10 +42,18 @@ def nested(items, prefix):
     return result
 
 
-def sources(profile, prefix, env_file, secrets, overrides):
+def sources(
+    profile: str | Path | None,
+    prefix: str,
+    env_file: str | Path | None,
+    secrets: str | Path | None,
+    overrides: Mapping[str, object] | None,
+) -> dict[str, Any]:
+    """Layer profile, dotenv, secrets, environment and explicit overrides."""
     data = yaml.safe_load(Path(profile).read_text()) if profile else {}
 
-    def check(obj):
+    def check(obj: object) -> None:
+        """Reject secret-bearing keys anywhere in the profile tree."""
         if isinstance(obj, dict):
             for k, v in obj.items():
                 if k in (

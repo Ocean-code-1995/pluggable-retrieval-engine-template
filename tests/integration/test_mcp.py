@@ -1,9 +1,13 @@
+"""Test MCP discovery and delegation with real client transports."""
+
 import asyncio
 import secrets
 import socket
 import sys
 import time
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from typing import Any
 
 import httpx
 import jwt
@@ -13,6 +17,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.client.streamable_http import streamable_http_client
+from starlette.applications import Starlette
 
 from retrieval_engine import RetrievalEngine
 from retrieval_engine.adapters.integrations.mcp.server import create_server
@@ -22,7 +27,8 @@ from retrieval_engine.tools.definitions import TOOLS
 
 
 @asynccontextmanager
-async def listen(factory):
+async def listen(factory: Callable[[str], Starlette]) -> AsyncIterator[str]:
+    """Yield a temporary loopback endpoint and stop the server on exit."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         url = "http://127.0.0.1:" + str(sock.getsockname()[1])
@@ -42,7 +48,8 @@ async def listen(factory):
             await task
 
 
-async def test_real_clients(rows):
+async def test_real_clients(rows: list[dict[str, Any]]) -> None:
+    """Verify tool access over stdio and independent authenticated HTTP sessions."""
     tokens = {n: secrets.token_urlsafe(32) for n in ("alpha", "beta")}
     grants = {
         n: dict(
@@ -65,7 +72,8 @@ async def test_real_clients(rows):
     )
     issuer = "https://auth.example/"
 
-    async def verify_tools(session):
+    async def verify_tools(session: ClientSession) -> None:
+        """Exercise advertised tools and validate their structured responses."""
         catalog = (await session.list_tools()).tools
         assert {t.name: (t.inputSchema, t.outputSchema) for t in catalog} == {
             name: (tool.input.model_json_schema(), tool.output.model_json_schema())
@@ -82,6 +90,7 @@ async def test_real_clients(rows):
             "search_by_metadata": {"filters": {"language": "en"}},
             "search_knowledge": {"query": "hours"},
         }.items():
+            assert isinstance(args, dict)
             response = await session.call_tool(name, args)
             assert not response.isError, name
             assert TOOLS[name].output.model_validate(response.structuredContent).results
@@ -96,7 +105,8 @@ async def test_real_clients(rows):
                 )
             ).raise_for_status()
 
-        def make(url):
+        def make(url: str) -> Starlette:
+            """Create an HTTP gateway with an audience matching the temporary endpoint."""
             settings = load_mcp_settings(
                 overrides=dict(
                     upstream={"base_url": upstream},
@@ -112,7 +122,8 @@ async def test_real_clients(rows):
 
         async with listen(make) as url:
 
-            async def probe(name):
+            async def probe(name: str) -> None:
+                """Verify that the named caller can only discover and read authorized data."""
                 scope = "retrieval:access retrieval:search"
                 if name == "alpha":
                     scope += " retrieval:documents retrieval:chunks retrieval:sources"
@@ -152,6 +163,7 @@ async def test_real_clients(rows):
                         "search_knowledge", {"query": "hours"}
                     )
                     assert not search.isError
+                    assert search.structuredContent is not None
                     assert bool(search.structuredContent["results"]) == (
                         name == "alpha"
                     )
@@ -183,7 +195,8 @@ async def test_real_clients(rows):
             ).isError
 
 
-async def test_reference_evidence():
+async def test_reference_evidence() -> None:
+    """Compare live MCP evidence with the reference dataset snapshot."""
     import json
 
     from evaluation.datasets import read_dataset
@@ -232,5 +245,6 @@ async def test_reference_evidence():
             )
             assert not response.isError
             result = response.structuredContent
+            assert result is not None
             result["meta"]["request_id"] = "example-tool-call"
             assert result == expected

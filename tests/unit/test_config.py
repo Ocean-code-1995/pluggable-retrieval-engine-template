@@ -1,18 +1,26 @@
-import pytest
+"""Check source precedence and rejection of incompatible engine settings."""
 
+from pathlib import Path
+
+import pytest
+from pytest import MonkeyPatch
+
+from retrieval_engine.config.ingestion import Ingestion
 from retrieval_engine.config.loading import load_engine_settings, load_mcp_settings
 
 
-def test_sources(monkeypatch, tmp_path):
+def test_sources(monkeypatch: MonkeyPatch, tmp_path: Path) -> None:
+    """Exercise configuration precedence and sanitized validation errors."""
     name = "RETRIEVAL__INGESTION__BATCH_SIZE"
     profile = tmp_path / "profile"
     profile.write_text("ingestion: {batch_size: 10, deduplication: false}")
     env = tmp_path / "dotenv"
     env.write_text(name + "=20")
 
-    def read(**kwargs):
+    def read(*, overrides: dict[str, object] | None = None) -> Ingestion:
+        """Reload the fixture with caller-supplied configuration options."""
         return load_engine_settings(
-            profile, env_file=env, secrets=tmp_path, **kwargs
+            profile, env_file=env, secrets=tmp_path, overrides=overrides
         ).ingestion
 
     assert read().batch_size == 20
@@ -39,6 +47,7 @@ def test_sources(monkeypatch, tmp_path):
         {"index": {"provider": "memory", "port": 10}},
     ],
 )
-def test_bad(value):
+def test_bad(value: dict[str, object]) -> None:
+    """Reject incomplete providers and incompatible settings."""
     with pytest.raises(ValueError):
         load_engine_settings(overrides=value)

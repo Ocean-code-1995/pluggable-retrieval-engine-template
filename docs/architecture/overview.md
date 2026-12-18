@@ -10,7 +10,7 @@
 | `domain` | Define Python records, scoring and identity using the standard library. |
 | `ports` | Describe the domain operations a provider must implement through structural protocols. |
 | `application` and `strategies` | Use domain records and ports. Keep orchestration separate from scoring, splitting and fusion policies. |
-| `adapters` | Translate external formats and implement storage and encoder ports. Keep provider imports local to the relevant adapter. |
+| `adapters` | Translate external formats and implement storage and encoder ports. Keep provider imports local to the relevant adapter. Reference configuration types under `TYPE_CHECKING` only. Bootstrap supplies validated settings at runtime. |
 | `config` and `bootstrap` | Validate settings at startup, select dependencies and own their lifetimes. |
 | `api` and `cli` | Validate incoming requests and call application services. HTTP access checks belong at the API boundary. |
 | `sdk`, `tools` and MCP | Use wire contracts for HTTP clients and agent evidence. Keep agent transport and authentication out of the retrieval algorithms. |

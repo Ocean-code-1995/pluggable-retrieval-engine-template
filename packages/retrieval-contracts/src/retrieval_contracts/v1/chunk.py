@@ -1,3 +1,5 @@
+"""Define the ingestion boundary for preprocessed passages."""
+
 from pydantic import Field
 
 from .base import Key, Text, Versioned
@@ -6,6 +8,8 @@ from .source import SourceV1
 
 
 class ChunkV1(Versioned):
+    """Carry a prepared passage with its document identity, provenance and position."""
+
     id: Key | None = None
     document_id: Key
     page_content: Text

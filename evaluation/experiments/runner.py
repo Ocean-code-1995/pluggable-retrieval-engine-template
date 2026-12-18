@@ -1,7 +1,9 @@
+"""Coordinate live measurement and replay against a fixed corpus fingerprint."""
+
 import argparse
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from evaluation.benchmark import corpus
@@ -14,7 +16,8 @@ from .specification import Suite, load
 from .validation import check_rankings, check_worker
 
 
-def run(dataset, suite, path, replay=False):
+def run(dataset: str, suite: Suite, path: Path, replay: bool = False) -> None:
+    """Run isolated benchmark workers or replay validated ranking artifacts."""
     data, queries = corpus(dataset)
     fingerprint = digest([queries, [c.citation for c in data]])
     by_key = {c.key: c for c in data}
@@ -97,7 +100,7 @@ if __name__ == "__main__":
         m = json.loads((args.report / "manifest.json").read_text())
         run(m["dataset"], Suite.model_validate(m["suite"]), args.report, True)
     else:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
         run(
             args.dataset,
             load(args.suite),

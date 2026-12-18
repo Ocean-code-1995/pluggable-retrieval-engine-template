@@ -1,4 +1,7 @@
+"""Recover section context from paragraphs and tables in source order."""
+
 from dataclasses import dataclass
+from pathlib import Path
 
 from docx import Document
 from docx.table import Table
@@ -6,16 +9,19 @@ from docx.table import Table
 
 @dataclass(frozen=True)
 class Block:
+    """Represent a paragraph or table with its enclosing Word heading path."""
+
     headings: tuple[str, ...]
     text: str
     kind: str
 
 
-def extract(path):
-    doc = Document(path)
+def extract(path: Path) -> tuple[str, list[Block]]:
+    """Extract the title and ordered body blocks from a Word document."""
+    doc = Document(str(path))
     title = path.stem
     blocks = []
-    headings = []
+    headings: list[str] = []
     for item in doc.iter_inner_content():
         if isinstance(item, Table):
             header, *rows = [[c.text.strip() for c in row.cells] for row in item.rows]
@@ -28,7 +34,7 @@ def extract(path):
         text = item.text.strip()
         if not text:
             continue
-        style = item.style.name
+        style = item.style.name if item.style else ""
         if style == "Title":
             title = text
         elif style.startswith("Heading "):

@@ -1,5 +1,8 @@
+"""Enforce runtime import boundaries and detect cyclic engine dependencies."""
+
 import ast
 import sys
+from collections.abc import Iterator
 from graphlib import TopologicalSorter
 from importlib.util import resolve_name
 from pathlib import Path
@@ -53,8 +56,24 @@ ALLOWED = {
 }
 
 
-def imports(tree, package):
+def imports(tree: ast.Module, package: str) -> Iterator[str]:
+    """Resolve imports against the current package for dependency checks."""
+    # Adapters can reference settings for static signatures, never at runtime.
+    type_settings = {
+        child
+        for guard in tree.body
+        if isinstance(guard, ast.If)
+        and isinstance(guard.test, ast.Name)
+        and guard.test.id == "TYPE_CHECKING"
+        and package.startswith("retrieval_engine.adapters.")
+        for child in guard.body
+        if isinstance(child, ast.ImportFrom)
+        and not child.level
+        and (child.module or "").startswith("retrieval_engine.config.")
+    }
     for node in ast.walk(tree):
+        if node in type_settings:
+            continue
         if isinstance(node, ast.Import):
             yield from (n.name for n in node.names)
         if isinstance(node, ast.ImportFrom):
@@ -65,7 +84,8 @@ def imports(tree, package):
                 yield from (name + "." + n.name for n in node.names)
 
 
-def check(layer, name):
+def check(layer: str, name: str) -> None:
+    """Reject imports outside the architectural layer's allowed dependencies."""
     if name.startswith("retrieval_engine."):
         dep = name.split(".")[1]
         if name.startswith("retrieval_engine.adapters.integrations.mcp"):
@@ -77,7 +97,8 @@ def check(layer, name):
     assert dep == layer or dep in ALLOWED[layer], (layer, name)
 
 
-def test_layers():
+def test_layers() -> None:
+    """Check dependency direction, cycles and configuration access across packages."""
     graph = {}
     for root in (Path("src"), Path("packages/retrieval-contracts/src")):
         for path in root.rglob("*.py"):
@@ -122,7 +143,21 @@ def test_layers():
         "import retrieval_engine.api.app",
     ],
 )
-def test_negative(code):
+def test_negative(code: str) -> None:
+    """Prove forbidden model and storage dependencies fail the layer check."""
     with pytest.raises(AssertionError):
         for dep in imports(ast.parse(code), "retrieval_engine.domain"):
             check("domain", dep)
+
+
+def test_adapter_settings_boundary() -> None:
+    """Allow a static configuration reference while rejecting a runtime import."""
+    package = "retrieval_engine.adapters.embeddings.remote"
+    statement = "from retrieval_engine.config.embeddings.remote import Remote"
+    guarded = ast.parse(
+        f"from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    {statement}"
+    )
+    assert list(imports(guarded, package)) == ["typing"]
+    with pytest.raises(AssertionError):
+        for dependency in imports(ast.parse(statement), package):
+            check("adapters", dependency)

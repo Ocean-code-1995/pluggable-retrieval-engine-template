@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Share pagination constraints across discovery tools.",
   "properties": {
     "cursor": {
       "anyOf": [

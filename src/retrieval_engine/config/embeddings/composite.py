@@ -1,3 +1,5 @@
+"""Resolve component profiles for mixed-model inference."""
+
 from typing import Literal
 
 from pydantic import Field
@@ -7,6 +9,8 @@ from .embedded import Embedded
 
 
 class Composite(Section):
+    """Configure multiple embedded models and their shared or separate indexes."""
+
     runtime: Literal["composite"]
     layout: Literal["separate", "shared"] = "separate"
     components: tuple[Embedded, ...] = Field(min_length=2, max_length=3)
@@ -14,7 +18,8 @@ class Composite(Section):
     device: str | None = None
 
     @property
-    def resolved(self):
+    def resolved(self) -> tuple[Embedded, ...]:
+        """Apply device and trust settings to each component before startup."""
         return tuple(
             c.model_copy(
                 update={
@@ -26,5 +31,6 @@ class Composite(Section):
         )
 
     @property
-    def representations(self):
+    def representations(self) -> tuple[str, ...]:
+        """Flatten configured modes in component order."""
         return tuple(mode for c in self.components for mode in c.representations)

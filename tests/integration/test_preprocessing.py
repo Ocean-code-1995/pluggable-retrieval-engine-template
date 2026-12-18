@@ -1,3 +1,6 @@
+"""Verify that the synthetic source corpus can reproduce its prepared data."""
+
+from pathlib import Path
 from shutil import copytree
 
 from evaluation.datasets import read_dataset
@@ -6,7 +9,8 @@ from examples.preprocessing.export_chunks import export
 from examples.preprocessing.pipeline import generate
 
 
-def test_rebuild(tmp_path):
+def test_rebuild(tmp_path: Path) -> None:
+    """Rebuild synthetic preprocessing outputs and compare them with fixtures."""
     original = resolve("northstar")
     root = copytree(original, tmp_path / "northstar")
     generate(root)

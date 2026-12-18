@@ -9,7 +9,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def inventory(directory):
+def inventory(directory: Path) -> dict[Path, bytes]:
+    """Read a skill tree by relative path while rejecting symbolic links."""
     if directory.parent.is_symlink() or directory.is_symlink():
         raise ValueError("Expected regular skill directories")
     result = {}
@@ -21,7 +22,8 @@ def inventory(directory):
     return result
 
 
-def sync(root, write=False):
+def sync(root: Path, write: bool = False) -> None:
+    """Validate canonical skills and optionally refresh their managed copies."""
     source = root / ".agents/skills"
     target = root / ".claude/skills"
     originals = inventory(source)

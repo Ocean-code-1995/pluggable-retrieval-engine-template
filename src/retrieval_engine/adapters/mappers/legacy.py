@@ -1,9 +1,15 @@
+"""Isolate compatibility coercion from canonical ingestion validation."""
+
+from collections.abc import Mapping
+from typing import Any
+
 from retrieval_contracts.v1 import ChunkMetadataV1, ChunkV1, SourceV1
 
 from ...domain.documents.chunk import digest
 
 
-def legacy(record, key=None):
+def legacy(record: Mapping[str, Any], key: str | None = None) -> ChunkV1:
+    """Normalize unversioned passages and heading paths into the v1 contract."""
     if "schema_version" in record:
         raise ValueError("versioned_record")
     key = key or record.get("id")

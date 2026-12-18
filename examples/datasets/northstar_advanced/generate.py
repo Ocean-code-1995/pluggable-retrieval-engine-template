@@ -1,5 +1,7 @@
 """Deterministic bilingual equipment manuals and held-out relevance labels."""
 
+from typing import Any
+
 from retrieval_engine.domain.documents.chunk import Chunk
 
 TOPICS = [
@@ -36,7 +38,8 @@ TOPICS = [
 ]
 
 
-def generate():
+def generate() -> tuple[list[Chunk], list[dict[str, Any]]]:
+    """Build the advanced synthetic corpus and aligned evaluation questions."""
     data, questions = [], []
     for i in range(100):
         code = f"NX-{100 + i}"

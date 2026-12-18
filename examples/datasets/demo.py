@@ -4,8 +4,12 @@ import argparse
 import asyncio
 import json
 from itertools import batched
+from pathlib import Path
+from typing import Any
 
 import httpx
+from retrieval_contracts.v1.retrieval import RetrievalResultV1
+from retrieval_contracts.v1.tools.evidence import AgentSearchResultV1
 
 from evaluation.datasets import read_dataset, resolve
 from retrieval_engine import RetrievalEngine
@@ -14,7 +18,10 @@ from retrieval_engine.sdk import AsyncRetrievalClient
 from retrieval_engine.tools import KnowledgeTools
 
 
-async def demo(root, profile, query=None):
+async def demo(
+    root: Path, profile: str | Path, query: str | None = None
+) -> tuple[str, RetrievalResultV1, AgentSearchResultV1]:
+    """Ingest the reference dataset and compare SDK results with agent evidence."""
     _, chunks, questions, _ = read_dataset(root)
     if query is None:
         query = questions[0].query
@@ -34,7 +41,10 @@ async def demo(root, profile, query=None):
         return query, result, evidence
 
 
-def snapshots(result, evidence):
+def snapshots(
+    result: RetrievalResultV1, evidence: AgentSearchResultV1
+) -> dict[str, dict[str, Any]]:
+    """Normalize request IDs for reproducible reference snapshots."""
     ranked = result.model_dump(exclude_none=True)
     agent = evidence.model_dump(mode="json")
     ranked["request_id"] = "example-request"

@@ -1,5 +1,10 @@
+"""Exercise discovery, navigation and access controls through the SDK."""
+
+from typing import Any
+
 import httpx
 import pytest
+from retrieval_contracts.v1 import AgentSearchResultV1, DocumentInfoV1, SourceInfoV1
 
 from retrieval_engine import RetrievalEngine
 from retrieval_engine.api.app import create_app
@@ -10,7 +15,8 @@ from retrieval_engine.tools.definitions import TOOLS
 
 
 @pytest.mark.parametrize("storage", [{}, dict(provider="qdrant", host=":memory:")])
-async def test_catalog(rows, storage):
+async def test_catalog(rows: list[dict[str, Any]], storage: dict[str, str]) -> None:
+    """Exercise the knowledge tool catalog with each supported storage adapter."""
     app = create_app(
         lambda: RetrievalEngine.from_config(
             "configurations/local.yaml", overrides={"index": storage}
@@ -31,22 +37,26 @@ async def test_catalog(rows, storage):
         hit = result.results[0]
         assert hit.chunk_id == "c0"
         ref = dict(chunk_id="c0", source_id="library", citation_id=hit.citation_id)
-        assert (await tools.call("get_chunk", ref)).results[0].content == hit.content
+        direct = await tools.call("get_chunk", ref)
+        assert isinstance(direct, AgentSearchResultV1)
+        assert direct.results[0].content == hit.content
         assert len((await tools.call("get_neighboring_chunks", ref)).results) == 2
         doc = dict(document_id="guide", source_id="library")
-        assert (await tools.call("get_document_metadata", doc)).results[
-            0
-        ].title == "Library guide"
+        metadata = (await tools.call("get_document_metadata", doc)).results[0]
+        assert (
+            isinstance(metadata, DocumentInfoV1) and metadata.title == "Library guide"
+        )
         assert len((await tools.call("get_document_sections", doc)).results) == 3
-        assert (await tools.call("list_knowledge_sources", {})).results[
-            0
-        ].source_id == "library"
+        source = (await tools.call("list_knowledge_sources", {})).results[0]
+        assert isinstance(source, SourceInfoV1) and source.source_id == "library"
         params = {"filters": {"language": "en"}, "limit": 1}
         page = await tools.call("search_by_metadata", params)
         params["cursor"] = page.meta.next_cursor
-        assert (await tools.call("search_by_metadata", params)).results[
-            0
-        ].chunk_id == "c1"
+        next_page = await tools.call("search_by_metadata", params)
+        assert (
+            isinstance(next_page, AgentSearchResultV1)
+            and next_page.results[0].chunk_id == "c1"
+        )
         for name in TOOLS:
             with pytest.raises(PermissionError):
                 await KnowledgeTools(client, enabled=[]).call(name, {})
@@ -71,7 +81,8 @@ async def test_catalog(rows, storage):
                 await tools.call("get_chunk", ref)
 
 
-async def test_isolation(rows):
+async def test_isolation(rows: list[dict[str, Any]]) -> None:
+    """Prevent callers from accessing passages outside their authorized scope."""
     token = "x" * 32
     grants = {"limited": {"token": token, "sources": ["other"]}}
     app = create_app(

@@ -1,10 +1,23 @@
+"""Adapt the pinned VAGO model to query and document token embeddings."""
+
+from __future__ import annotations
+
 import re
+from typing import TYPE_CHECKING
 
 from sentence_transformers import MultiVectorEncoder
 
+from ....domain.embeddings.specification import Vector
+
+if TYPE_CHECKING:
+    from retrieval_engine.config.embeddings.embedded import Embedded
+
 
 class Vago:
-    def __init__(self, s):
+    """Produce token embeddings for VAGO late-interaction retrieval."""
+
+    def __init__(self, s: Embedded) -> None:
+        """Require a pinned revision before loading the token encoder."""
         if not re.fullmatch("[a-f0-9]{40}", s.revision):
             raise ValueError("pin_reviewed_commit")
         self.s = s
@@ -15,7 +28,8 @@ class Vago:
             device=None if s.device == "auto" else s.device,
         )
 
-    def run(self, texts, query):
+    def run(self, texts: list[str], query: bool) -> list[dict[str, Vector]]:
+        """Enforce the tokenizer limit and preserve each passage's token matrix."""
         prefix = "[Q] " if query else "[D] "
         ids = self.model.tokenizer([prefix + x for x in texts], truncation=False)[
             "input_ids"

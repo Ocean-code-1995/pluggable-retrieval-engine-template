@@ -1,13 +1,20 @@
+"""Keep JSON Schema and Pydantic acceptance rules in agreement."""
+
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator  # type: ignore[import-untyped]  # jsonschema ships no stubs.
 from pydantic import ValidationError
+from pytest import MonkeyPatch
 from retrieval_contracts.v1 import ChunkV1
 
 
-def test_schema_and_settings(monkeypatch, rows):
+def test_schema_and_settings(
+    monkeypatch: MonkeyPatch, rows: list[dict[str, Any]]
+) -> None:
+    """Check contract validation and startup settings against the reference rows."""
     schema = json.loads(
         Path("packages/retrieval-contracts/schemas/v1/chunk.schema.json").read_text()
     )

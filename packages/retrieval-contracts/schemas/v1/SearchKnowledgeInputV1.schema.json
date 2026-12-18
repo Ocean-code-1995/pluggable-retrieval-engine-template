@@ -20,6 +20,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Bound a semantic tool query and its optional filters.",
   "properties": {
     "filters": {
       "$ref": "#/$defs/Filters"

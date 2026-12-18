@@ -1,7 +1,10 @@
+"""Visualize dense geometry, lexical products and token interactions."""
+
 from .canvas import BLUE, FADE, GRAY, INK, RUST, TEAL, Canvas
 
 
-def geometry():
+def geometry() -> str:
+    """Illustrate similarity through the angle between dense vectors."""
     c = Canvas(
         "Direction determines cosine similarity",
         "Both points lie on the unit circle. The dashed projections mark the query coordinates.",
@@ -42,7 +45,8 @@ def geometry():
     return c.render()
 
 
-def product():
+def product() -> str:
+    """Show the component products that form a dot product."""
     c = Canvas(
         "One query, three dot products",
         "Follow row B across the matrix. Each coordinate meets the corresponding query coordinate.",
@@ -50,7 +54,7 @@ def product():
     )
     for x, t in [(216, "Passages  D"), (494, "Query"), (719, "Scores")]:
         c.text(x, 113, t, 17, FADE)
-    for i, row in enumerate([[0.8, 0.6, 0], [0.6, 0.8, 0], [0, 0, 1]]):
+    for i, row in enumerate([[0.8, 0.6, 0], [0.6, 0.8, 0], [0.0, 0.0, 1.0]]):
         y = 129 + 53 * i
         c.text(51, y + 30, "ABC"[i])
         color = BLUE if i == 1 else GRAY
@@ -72,7 +76,8 @@ def product():
     return c.render()
 
 
-def weights():
+def weights() -> str:
+    """Display lexical term weights for sparse retrieval."""
     c = Canvas(
         "Repeated IDs share a vocabulary coordinate",
         "Each bar shows one positive projection. ID 7 keeps the larger of its two values.",
@@ -95,7 +100,8 @@ def weights():
     return c.render()
 
 
-def matrix(token):
+def matrix(token: bool) -> str:
+    """Draw token MaxSim comparisons or vocabulary-aligned sparse products."""
     if token:
         c = Canvas(
             "MaxSim for passage A",
@@ -109,7 +115,7 @@ def matrix(token):
             [0.1, 0.8, 0.1, 0.2, 0.1],
             [0.1, 0.2, 0.9, 0.4, 0.3],
         ]
-        output = list(map(max, values))
+        output: list[float | None] = list(map(max, values))
     else:
         c = Canvas(
             "Shared coordinates drive sparse scores",

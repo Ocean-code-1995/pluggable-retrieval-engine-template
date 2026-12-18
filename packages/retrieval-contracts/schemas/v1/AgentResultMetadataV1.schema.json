@@ -1,5 +1,6 @@
 {
   "additionalProperties": false,
+  "description": "Report response limits and continuation state to the agent.",
   "properties": {
     "next_cursor": {
       "anyOf": [

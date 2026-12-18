@@ -1,7 +1,10 @@
+"""Visualize candidate selection and reciprocal rank contributions."""
+
 from .canvas import COLORS, FADE, GRAY, INK, TEAL, WHITE, Canvas
 
 
-def flow():
+def flow() -> str:
+    """Illustrate how independent rankings feed a single fusion step."""
     c = Canvas(
         "Three rankings, one vote per list and passage",
         "Read each column from rank 1 to rank 3. Colors follow passages through the rankings.",
@@ -28,7 +31,8 @@ def flow():
     return c.render()
 
 
-def decay():
+def decay() -> str:
+    """Plot the diminishing reciprocal contribution of later ranks."""
     c = Canvas(
         "How much does one rank contribute?",
         "A larger constant narrows the gap between the first and later positions.",
@@ -56,7 +60,8 @@ def decay():
     return c.render()
 
 
-def weighted():
+def weighted() -> str:
+    """Show how source weights change each candidate's contribution."""
     c = Canvas(
         "A fourfold token weight changes the winner",
         "Segments show contributions rounded to five decimals. Totals use full precision.",
@@ -68,7 +73,7 @@ def weighted():
     for i, ranks in enumerate([(1, 1, 2), (2, 3, 1), (3, 2, 3)]):
         y = 137 + 64 * i
         c.text(54, y + 30, "ABC"[i], 19)
-        x = 101
+        x = 101.0
         values = [w / (60 + r) for w, r in zip((1, 1, 4), ranks, strict=True)]
         for j, v in enumerate(values):
             width = v * 6300
@@ -87,7 +92,8 @@ def weighted():
     return c.render()
 
 
-def cutoff():
+def cutoff() -> str:
+    """Illustrate the effect of candidate depth on eligibility for fusion."""
     c = Canvas(
         "Two relevant passages, one inside the cutoff",
         "The agent sees a warranty and the V2 battery passage. It still needs the V1 passage.",

@@ -1,3 +1,5 @@
+"""Select agent capabilities and constrain evidence size at discovery time."""
+
 from typing import Literal
 
 from pydantic import Field
@@ -6,6 +8,8 @@ from .base import Root
 
 
 class ToolSettings(Root):
+    """Control tool exposure and the maximum evidence budget."""
+
     tools: dict[
         Literal[
             "list_knowledge_sources",

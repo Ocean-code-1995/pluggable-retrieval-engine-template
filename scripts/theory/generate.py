@@ -6,7 +6,8 @@ from . import fusion, scoring
 from .canvas import BLUE, FADE, INK, TEAL, Canvas
 
 
-def benchmark():
+def benchmark() -> str:
+    """Render the published benchmark values from the README table."""
     c = Canvas(
         "Northstar Advanced   /   180 answerable questions",
         "Bars use the full 0–1 scale. Recall measures coverage and nDCG rewards early hits.",
@@ -35,7 +36,8 @@ def benchmark():
     return c.render()
 
 
-def figures():
+def figures() -> dict[str, str]:
+    """Map handbook asset paths to regenerated SVG markup."""
     return {
         "dense/geometry": scoring.geometry(),
         "dense/product": scoring.product(),

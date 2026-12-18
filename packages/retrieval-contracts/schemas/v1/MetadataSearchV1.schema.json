@@ -21,6 +21,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "Select passages by metadata without computing query embeddings.",
   "properties": {
     "cursor": {
       "anyOf": [

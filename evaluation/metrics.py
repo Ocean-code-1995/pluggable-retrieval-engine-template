@@ -1,7 +1,15 @@
+"""Measure precision, recall, reciprocal rank and binary nDCG at cutoff k."""
+
 import math
+from collections.abc import Collection, Sequence
 
 
-def metrics(ids, truth, k):
+def metrics(ids: Sequence[str], truth: Collection[str], k: int) -> dict[str, float]:
+    """Measure precision, recall, reciprocal rank and binary nDCG at cutoff k.
+
+    Precision uses k as its denominator even for short result lists.
+    Only answerable queries have a defined ideal discounted gain.
+    """
     if k < 1 or not truth:
         raise ValueError("Need positive k and at least one relevant passage")
     gains = [int(x in truth) for x in ids[:k]]

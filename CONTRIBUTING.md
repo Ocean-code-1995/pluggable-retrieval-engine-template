@@ -1,12 +1,15 @@
 # Contributing
 
-Use Python 3.12. Run `make setup` once and after lockfile changes. Use `make help` for the complete target list.
+Follow the [Python coding standards](docs/development/python-coding-standards.md) for all Python changes. Use Python 3.12. Run `make setup` once and after lockfile changes. Use `make help` for the complete target list.
 
 | Command | Purpose |
 |---|---|
 | `make theory-check` | Run the [handbook](docs/theory/README.md) examples and verify scoring, local links and illustrations |
 | `make theory-figures` | Regenerate the handbook diagrams after changing figure sources or benchmark results |
-| `make check` | Lint, verify formatting and type-check both distributions |
+| `make typing-report` | Show Python documentation and signature coverage |
+| `make docstrings-check` | Require documented modules, classes, functions and fully annotated signatures |
+| `make typecheck` | Run strict mypy across production packages, scripts, examples, evaluation and tests |
+| `make check` | Run lint, formatting, documentation coverage and strict type checking |
 | `make format` | Apply formatting |
 | `make test` | Run all tests including live loopback MCP clients |
 | `make ci` | Run static checks, all tests, read-only schema comparison and the synthetic benchmark |
@@ -18,7 +21,7 @@ GitHub Actions also checks package installation, Docker builds and Qdrant restar
 
 ### Without Make
 
-Run `uv sync --locked --group examples --extra api --extra sdk --extra mcp --extra hosted --extra qdrant` and activate .venv. Run `ruff check .`, `ruff format --check .`, `mypy src packages/retrieval-contracts/src`, `pytest -q` and `python evaluation/benchmark.py`. Regenerate wire schemas with `python scripts/export_schemas.py` and review the diff. Build with `uv build --all-packages`.
+Run `uv sync --locked --group examples --extra api --extra sdk --extra mcp --extra hosted --extra qdrant` and activate .venv. Run `ruff check .`, `ruff format --check .`, `mypy .`, `python scripts/python_coverage.py --check`, `pytest -q` and `python evaluation/benchmark.py`. Regenerate wire schemas with `python scripts/export_schemas.py` and review the diff. Build with `uv build --all-packages`.
 
 Follow the [review checklist](#review-checklist). Use synthetic fixtures, exercise failure paths and verify the installed package outside the workspace. Review all licenses and deployment settings before distribution.
 

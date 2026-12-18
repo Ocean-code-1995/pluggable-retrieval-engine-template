@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from typing import Any
 from xml.etree import ElementTree
 
 import numpy as np
@@ -20,22 +21,25 @@ from scripts.theory.generate import figures
 ROOT = Path("docs/theory")
 
 
-def block(path, language):
+def block(path: Path, language: str) -> list[str]:
+    """Read fenced examples for one language from a handbook chapter."""
     return re.findall(r"```" + language + r"\n(.*?)\n```", path.read_text(), re.S)
 
 
 @pytest.fixture(scope="module")
-def examples():
+def examples() -> dict[str, dict[str, Any]]:
+    """Execute published Python examples and retain each chapter's namespace."""
     results = {}
     for path in ROOT.rglob("*.md"):
         for code in block(path, "python"):
-            namespace = {}
+            namespace: dict[str, Any] = {}
             exec(compile(code, str(path), "exec"), namespace)
             results[path.stem] = namespace
     return results
 
 
-def table(chapter):
+def table(chapter: str) -> list[list[str]]:
+    """Extract candidate rows from a published scoring table."""
     return [
         [v.strip() for v in line.strip("|").split("|")]
         for line in (ROOT / (chapter + ".md")).read_text().splitlines()
@@ -43,7 +47,8 @@ def table(chapter):
     ]
 
 
-def test_shapes_and_pooling(examples):
+def test_shapes_and_pooling(examples: dict[str, dict[str, Any]]) -> None:
+    """Verify published calculations against the underlying vector operations."""
     sim = examples["similarity-metrics"]
     assert sim["cosine"] == pytest.approx(0.96)
     assert sim["distance_squared"] == pytest.approx(0.08)
@@ -57,14 +62,16 @@ def test_shapes_and_pooling(examples):
     )
 
 
-def test_signal_scores(examples):
+def test_signal_scores(examples: dict[str, dict[str, Any]]) -> None:
+    """Verify published calculations against the underlying vector operations."""
     dense = examples["dense"]
     sparse = examples["sparse"]
     multi = examples["multivector"]
     assert sparse["a"] == pytest.approx([0.86, 0.30, 0.80])
     assert sparse["pooled"][[7, 9]] == pytest.approx([0.86, 0.30])
 
-    def pairs(v):
+    def pairs(v: list[float]) -> dict[int, float]:
+        """Drop zero weights and retain vocabulary positions as sparse keys."""
         return {i: x for i, x in enumerate(v) if x}
 
     scores = np.array(
@@ -86,11 +93,12 @@ def test_signal_scores(examples):
 
 
 @pytest.mark.parametrize("weighted", [False, True])
-def test_published_fusion(examples, weighted):
+def test_published_fusion(examples: dict[str, dict[str, Any]], weighted: bool) -> None:
+    """Reproduce the published weighted or unweighted fusion ranking."""
     plain = "reciprocal-rank-fusion"
     chapter = "weighted-rrf" if weighted else plain
     rankings = [["ABC"[i] for i in order] for order in examples["hybrid"]["orders"]]
-    weights = ()
+    weights: tuple[float, ...] = ()
     if weighted:
         (config,) = block(ROOT / "fusion/weighted-rrf.md", "yaml")
         settings = load_engine_settings(
@@ -118,7 +126,8 @@ def test_published_fusion(examples, weighted):
         assert (boost if weighted else base) == f"{expected[key]:.6f}"
 
 
-def test_bm25_and_source_passages(examples):
+def test_bm25_and_source_passages(examples: dict[str, dict[str, Any]]) -> None:
+    """Verify lexical scores and their source passages against the handbook."""
     corpus = {c.id: c for c in generate()[0]}
     docs = []
     for _, key, content in table("README"):
@@ -133,7 +142,8 @@ def test_bm25_and_source_passages(examples):
     )
 
 
-def test_evaluation(examples):
+def test_evaluation(examples: dict[str, dict[str, Any]]) -> None:
+    """Recompute the published evaluation metrics from example judgments."""
     e = examples["ranking-metrics"]
     assert metrics("CAB", "AB", 3) == pytest.approx(
         dict(precision=e["precision"], recall=e["recall"], mrr=e["rr"], ndcg=e["ndcg"])
@@ -143,7 +153,8 @@ def test_evaluation(examples):
     assert at_two["precision"] == at_two["recall"] == 0.5
 
 
-def test_links_and_figures():
+def test_links_and_figures() -> None:
+    """Check local chapter links and reproducibility of generated figures."""
     contents = (ROOT / "README.md").read_text()
     assert "(docs/theory/README.md)" in Path("README.md").read_text()
     images = set()

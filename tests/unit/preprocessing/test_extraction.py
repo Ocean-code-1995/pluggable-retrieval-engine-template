@@ -1,3 +1,5 @@
+"""Verify the document parser's hierarchy and table handling."""
+
 from pathlib import Path
 
 from examples.preprocessing.extract_docx import extract
@@ -5,7 +7,8 @@ from examples.preprocessing.extract_docx import extract
 ROOT = Path("examples/datasets/northstar/documents")
 
 
-def test_structure():
+def test_structure() -> None:
+    """Check heading paths and table content in extracted Word blocks."""
     title, blocks = extract(ROOT / "employee_handbook.docx")
     assert title == "Employee Handbook"
     assert blocks[2].headings == ("Employment Conditions", "Annual Leave")
