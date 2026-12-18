@@ -1,7 +1,10 @@
+"""Verify engine lifecycle and mutation guarantees across index providers."""
+
 import asyncio
 from dataclasses import replace
 
 import pytest
+from pytest import MonkeyPatch
 
 from retrieval_engine import RetrievalEngine, RetrievalQuery
 from retrieval_engine.adapters.sources.files import records
@@ -9,7 +12,8 @@ from retrieval_engine.config.loading import load_engine_settings
 
 
 @pytest.mark.parametrize("storage", [{}, {"provider": "qdrant", "host": ":memory:"}])
-async def test_lifecycle(storage):
+async def test_lifecycle(storage: dict[str, str]) -> None:
+    """Exercise replay, source isolation, filtering and deletion on each backend."""
     async with RetrievalEngine.from_config(overrides={"index": storage}) as engine:
         c = next(records("examples/data/chunks.json"))
         q = RetrievalQuery("library", filters={"language": "en"}, sources=("library",))
@@ -24,12 +28,14 @@ async def test_lifecycle(storage):
         assert not (await engine.retrieve(q)).hits
 
 
-async def test_racing_replacements():
+async def test_racing_replacements() -> None:
+    """Ensure competing updates cannot both replace the same revision."""
     async with RetrievalEngine.from_config() as e:
         rows = list(records("examples/data/chunks.json"))
         await e.ingestion.execute(rows)
 
-        async def change(rev):
+        async def change(rev: str) -> None:
+            """Attempt one revision change using the shared prior version."""
             c = replace(rows[0], source=rows[0].source | {"revision": rev})
             await e.ingestion.execute([c], replace=True, expected="1")
 
@@ -38,9 +44,11 @@ async def test_racing_replacements():
         assert len(await e.index.scan()) == 1
 
 
-def test_profiles(monkeypatch):
+def test_profiles(monkeypatch: MonkeyPatch) -> None:
+    """Check profile selection and configuration overrides."""
     monkeypatch.setenv("RETRIEVAL__EMBEDDING__BATCH_SIZE", "7")
-    assert load_engine_settings("configurations/bge.yaml").embedding.batch_size == 7
+    embedding = load_engine_settings("configurations/bge.yaml").embedding
+    assert embedding.runtime == "embedded" and embedding.batch_size == 7
     assert (
         load_engine_settings("configurations/remote.yaml").embedding.runtime == "remote"
     )
@@ -59,7 +67,8 @@ def test_profiles(monkeypatch):
 
 
 @pytest.mark.parametrize("splitter,count", [("whole", 1), ("paragraphs", 2)])
-async def test_documents(splitter, count):
+async def test_documents(splitter: str, count: int) -> None:
+    """Verify the configured splitter produces the expected passage count."""
     import json
     from pathlib import Path
 

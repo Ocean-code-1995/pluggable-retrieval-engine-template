@@ -1,3 +1,5 @@
+"""Keep contributor workflows, skills and diagram sources consistent."""
+
 import json
 from pathlib import Path
 
@@ -21,7 +23,8 @@ from scripts.git.check_commit_message import check as subject
         "perf/maxsim",
     ],
 )
-def test_working_branches(name):
+def test_working_branches(name: str) -> None:
+    """Accept supported working branch names."""
     branch(name, "main")
     with pytest.raises(ValueError):
         branch(name, "develop")
@@ -41,12 +44,14 @@ def test_working_branches(name):
         "",
     ],
 )
-def test_branch_rejections(name):
+def test_branch_rejections(name: str) -> None:
+    """Reject malformed or reserved branch names."""
     with pytest.raises(ValueError):
         branch(name, "main")
 
 
-def test_commit_subjects():
+def test_commit_subjects() -> None:
+    """Exercise accepted and rejected commit subject conventions."""
     for line in [
         "feat(api)!: require revision",
         "fix: correct filters",
@@ -71,7 +76,8 @@ def test_commit_subjects():
             subject(line)
 
 
-def test_sync_preserves_unmanaged_files(tmp_path):
+def test_sync_preserves_unmanaged_files(tmp_path: Path) -> None:
+    """Verify that skill synchronization preserves unmanaged files."""
     rel = Path("skills/example/SKILL.md")
     source = tmp_path / ".agents" / rel
     copy = tmp_path / ".claude" / rel
@@ -95,14 +101,16 @@ def test_sync_preserves_unmanaged_files(tmp_path):
     assert extra.read_text() == "mine"
 
 
-def test_skill_inventory():
+def test_skill_inventory() -> None:
+    """Check generated skill copies and links from the contributor instructions."""
     sync(Path.cwd())
     guide = Path("AGENTS.md").read_text()
     for path in Path(".agents/skills").glob("*/SKILL.md"):
         assert f"({path.as_posix()})" in guide
 
 
-def test_workflows():
+def test_workflows() -> None:
+    """Check workflow permissions, jobs and manual benchmark triggers."""
     for path in Path(".github/workflows").glob("*.yml"):
         workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
         assert workflow["permissions"] == {"contents": "read"}
@@ -118,7 +126,8 @@ def test_workflows():
             assert "inputs.reviewed_models" in workflow["jobs"]["benchmark"]["if"]
 
 
-def test_editable_diagram():
+def test_editable_diagram() -> None:
+    """Validate editable diagram structure and the presence of its preview."""
     source = Path("docs/architecture/assets/overview/retrieval.excalidraw")
     scene = json.loads(source.read_text())
     assert scene["type"] == "excalidraw" and scene["version"] == 2

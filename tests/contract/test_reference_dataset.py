@@ -1,4 +1,7 @@
+"""Protect consistency between prepared documents and relevance judgments."""
+
 import json
+from pathlib import Path
 from shutil import copytree
 
 import pytest
@@ -7,7 +10,8 @@ from retrieval_contracts.v1 import AgentSearchResultV1, RetrievalResultV1
 from evaluation.datasets import read_dataset, resolve
 
 
-def test_reference():
+def test_reference() -> None:
+    """Validate the checked-in reference corpus and judgments together."""
     root = resolve("northstar")
     docs, chunks, queries, judgments = read_dataset(root)
     assert (len(docs), len(chunks), len(queries)) == (5, 81, 40)
@@ -22,7 +26,8 @@ def test_reference():
     assert result.hits[0].chunk_id == judgments["q001"][0]
 
 
-def test_reject_dangling_judgment(tmp_path):
+def test_reject_dangling_judgment(tmp_path: Path) -> None:
+    """Reject relevance judgments pointing to absent passages."""
     root = copytree(resolve("northstar"), tmp_path / "northstar")
     path = root / "evaluation/relevance.json"
     values = json.loads(path.read_text())

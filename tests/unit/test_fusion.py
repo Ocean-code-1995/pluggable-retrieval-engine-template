@@ -1,3 +1,5 @@
+"""Verify hybrid candidate, revision and weighting invariants."""
+
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -12,7 +14,8 @@ from retrieval_engine.strategies.fusion.reciprocal_rank import ReciprocalRank
 from retrieval_engine.strategies.retrieval.hybrid import fuse
 
 
-def test_rank_weights_tie_and_duplicates():
+def test_rank_weights_tie_and_duplicates() -> None:
+    """Check tie breaking, weighting and duplicate suppression in fusion."""
     assert ReciprocalRank().rank([["b", "b"], ["a"]], 2) == [
         ("a", 1 / 61),
         ("b", 1 / 61),
@@ -22,7 +25,8 @@ def test_rank_weights_tie_and_duplicates():
         ReciprocalRank((1,)).rank([[], []], 1)
 
 
-def test_conflicting_versions():
+def test_conflicting_versions() -> None:
+    """Reject candidate lists that disagree on a passage revision."""
     c = Chunk("a", "d", "text", {"connector": "test"}, {})
     with pytest.raises(ValueError, match="inconsistent"):
         fuse(
@@ -34,7 +38,8 @@ def test_conflicting_versions():
         )
 
 
-async def test_shared_forward_and_weight_mapping():
+async def test_shared_forward_and_weight_mapping() -> None:
+    """Verify one query encoding and stable representation weight ordering."""
     settings = load_engine_settings(
         "configurations/bge_triple.yaml",
         overrides={
@@ -47,11 +52,13 @@ async def test_shared_forward_and_weight_mapping():
     modes = ("dense", "multivector", "sparse")
     calls = []
 
-    async def encode(texts, *, query):
+    async def encode(texts: list[str], *, query: bool) -> list[dict[str, str]]:
+        """Tag each mock representation with its mode to expose routing mistakes."""
         calls.append((texts, query))
         return [{m: m for m in modes}]
 
-    async def search(mode, vector, q):
+    async def search(mode: str, vector: str, q: RetrievalQuery) -> list[Hit]:
+        """Record the candidate depth and return a distinct hit for each mode."""
         assert (
             mode == vector
             and q.top_k == 20
@@ -80,7 +87,8 @@ async def test_shared_forward_and_weight_mapping():
         {"sparse": 1, "dense": float("inf")},
     ],
 )
-def test_bad_weights(weights):
+def test_bad_weights(weights: dict[str, float]) -> None:
+    """Reject invalid weight sets before executing hybrid search."""
     with pytest.raises(ValueError):
         load_engine_settings(
             "configurations/bge.yaml",

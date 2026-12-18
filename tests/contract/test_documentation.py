@@ -6,7 +6,8 @@ from pathlib import Path
 from retrieval_engine.api.app import create_app
 
 
-def test_api_catalog():
+def test_api_catalog() -> None:
+    """Check that registered routes appear in the API catalog."""
     schema = create_app().openapi()
     routes = {
         (method.upper(), path)
@@ -25,7 +26,8 @@ def test_api_catalog():
     assert routes == documented
 
 
-def test_repository_document_links():
+def test_repository_document_links() -> None:
+    """Verify that repository documentation points to existing local files."""
     pages = [
         Path("README.md"),
         Path("CONTRIBUTING.md"),

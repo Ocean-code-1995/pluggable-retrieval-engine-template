@@ -1,4 +1,7 @@
+"""Protect ranking replay, corpus selection and token scoring."""
+
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -9,7 +12,8 @@ from evaluation.experiments.runner import run
 from evaluation.experiments.specification import Suite, load
 
 
-def test_advanced():
+def test_advanced() -> None:
+    """Check advanced corpus identities and relevance judgments."""
     chunks, queries = corpus("northstar_advanced")
     ids = {c.id for c in chunks}
     assert len(ids) == 1000 and len(queries) == 200
@@ -19,18 +23,20 @@ def test_advanced():
     assert len(load("embedding_comparison").experiments) == 12
 
 
-def test_variable_length_maxsim():
+def test_variable_length_maxsim() -> None:
+    """Compare variable-length MaxSim rankings with known scores."""
     chunks = corpus("northstar_advanced")[0][:2]
     rows = [
         {"multivector": np.array(v, dtype=np.float32)}
         for v in [[[1, 0]], [[1, 0], [0, 1]]]
     ]
     index = Exact(chunks, rows, "multivector")
-    assert index.rank([[1, 0], [0, 1]], {}, 2) == [chunks[1].key, chunks[0].key]
-    assert index.rank([[1, 0]], {"language": "de"}, 2) == []
+    assert index.rank([[1.0, 0.0], [0.0, 1.0]], {}, 2) == [chunks[1].key, chunks[0].key]
+    assert index.rank([[1.0, 0.0]], {"language": "de"}, 2) == []
 
 
-def test_report_replay(tmp_path):
+def test_report_replay(tmp_path: Path) -> None:
+    """Replay saved rankings and verify the generated report."""
     path = tmp_path / "test"
     suite = Suite(experiments=[{"name": "lexical", "sources": ["bm25"]}])
     run("northstar", suite, path)

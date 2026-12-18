@@ -1,11 +1,18 @@
+"""Protect stored embeddings against incompatible model changes."""
+
+from pathlib import Path
+
 import pytest
 
 from retrieval_engine import RetrievalEngine, RetrievalQuery
 from retrieval_engine.adapters.sources.files import records
 
 
-async def test_restart_and_fingerprint(tmp_path):
-    def open_index(size=384):
+async def test_restart_and_fingerprint(tmp_path: Path) -> None:
+    """Verify persistence across reopening and reject incompatible fingerprints."""
+
+    def open_index(size: int = 384) -> RetrievalEngine:
+        """Configure the same storage directory with a chosen vector dimension."""
         return RetrievalEngine.from_config(
             "configurations/disk.yaml",
             overrides={

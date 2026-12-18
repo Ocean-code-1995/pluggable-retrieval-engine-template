@@ -1,4 +1,8 @@
+"""Cover maintenance and document replacement authorization at the API boundary."""
+
 import secrets
+from pathlib import Path
+from typing import Any
 
 from fastapi.testclient import TestClient
 
@@ -6,7 +10,8 @@ from retrieval_engine import RetrievalEngine
 from retrieval_engine.api.app import create_app
 
 
-def test_administration(rows, tmp_path):
+def test_administration(rows: list[dict[str, Any]], tmp_path: Path) -> None:
+    """Exercise guarded administrative operations on a temporary snapshot."""
     token = secrets.token_urlsafe()
     path = tmp_path / "rebuild.json"
     settings = {
@@ -40,7 +45,8 @@ def test_administration(rows, tmp_path):
         assert stats["chunks"] == 3 and stats["metrics"]["counts"]["acknowledged"] == 4
 
 
-def test_replacement(rows):
+def test_replacement(rows: list[dict[str, Any]]) -> None:
+    """Check replacement semantics and stale revision rejection."""
     with TestClient(create_app()) as client:
         five = rows + [
             rows[0] | {"id": f"c{i}", "metadata": {"chunk_index": i}} for i in [3, 4]
@@ -60,7 +66,8 @@ def test_replacement(rows):
         assert client.get("/v1/chunks/c4?source_id=library").status_code == 404
 
 
-def test_no_implicit_authorization():
+def test_no_implicit_authorization() -> None:
+    """Ensure administrative operations require explicit authorization."""
     with TestClient(create_app()) as client:
         assert (
             client.get(
