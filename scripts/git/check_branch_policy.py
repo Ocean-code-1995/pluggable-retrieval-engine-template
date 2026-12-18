@@ -1,9 +1,12 @@
+"""Enforce the repository's single-main workflow locally and in pull requests."""
+
 import argparse
 import re
 import subprocess
 
 
-def check(branch, base):
+def check(branch: str, base: str) -> None:
+    """Require a recognized short-lived branch targeting main."""
     if base != "main":
         raise ValueError("Target main")
     if not re.fullmatch(

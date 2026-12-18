@@ -3,6 +3,7 @@
 import os
 import subprocess
 import sys
+from collections.abc import Iterable
 from itertools import batched
 from pathlib import Path
 
@@ -13,7 +14,8 @@ PUBLIC = (
 )
 
 
-def scan(files):
+def scan(files: Iterable[str]) -> None:
+    """Scan file batches using the same exclusions as the repository hook."""
     detector = Path(sys.executable).with_name("detect-secrets-hook")
     for group in batched(files, 100):
         subprocess.run(

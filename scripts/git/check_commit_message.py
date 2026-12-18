@@ -10,7 +10,8 @@ PATTERN = re.compile(
 )
 
 
-def check(subject):
+def check(subject: str) -> None:
+    """Validate a conventional subject against the repository's commit rules."""
     if (
         subject.endswith(".")
         or len(subject) > 72
@@ -22,7 +23,8 @@ def check(subject):
         )
 
 
-def check_range(base, head):
+def check_range(base: str, head: str) -> None:
+    """Check the commit subjects introduced by a branch."""
     if not all(re.fullmatch(r"[a-f0-9]{40}", ref) for ref in (base, head)):
         raise ValueError("Expected full Git commit hashes")
     lines = subprocess.check_output(
@@ -36,7 +38,8 @@ def check_range(base, head):
             raise ValueError(f"{sha[:12]} {exc}") from exc
 
 
-def main():
+def main() -> None:
+    """Read the requested subject or commit range and enforce the convention."""
     parser = argparse.ArgumentParser()
     args = parser.add_mutually_exclusive_group(required=True)
     args.add_argument("file", nargs="?", type=Path)
