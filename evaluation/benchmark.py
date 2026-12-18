@@ -6,20 +6,22 @@ import json
 import sys
 from pathlib import Path
 from time import perf_counter
+from typing import Any
 
 from retrieval_engine import RetrievalEngine, RetrievalQuery
 from retrieval_engine.adapters.mappers.canonical import to_chunk
 from retrieval_engine.adapters.sources.files import records
-from retrieval_engine.domain.documents.chunk import digest
+from retrieval_engine.domain.documents.chunk import Chunk, digest
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from evaluation.metrics import metrics
-from evaluation.reporting import report
+from evaluation.reporting import BenchmarkReport, report
 
 
-def corpus(dataset):
+def corpus(dataset: str | None) -> tuple[list[Chunk], list[dict[str, Any]]]:
+    """Load passages and questions for the selected synthetic benchmark."""
     if dataset == "northstar_advanced":
         from examples.datasets.northstar_advanced.generate import generate
 
@@ -44,9 +46,15 @@ def corpus(dataset):
     ]
 
 
-async def run(profile, k=2, dataset=None, strategy=None):
+async def run(
+    profile: str | Path,
+    k: int = 2,
+    dataset: str | None = None,
+    strategy: str | None = None,
+) -> BenchmarkReport:
+    """Measure indexing, query latency and quality in a disposable memory index."""
     data, queries = corpus(dataset)
-    options = {"index": {"provider": "memory"}}
+    options: dict[str, object] = {"index": {"provider": "memory"}}
     if strategy:
         options["search"] = {"strategy": strategy}
         if strategy != "hybrid":

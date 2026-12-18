@@ -1,7 +1,9 @@
+"""Convert synthetic product records into versioned ingestion passages."""
+
 import json
 from pathlib import Path
 
-from retrieval_contracts.v1 import ChunkV1
+from retrieval_contracts.v1 import ChunkMetadataV1, ChunkV1, SourceV1
 
 for product in json.loads(
     (Path(__file__).parents[1] / "data/products.json").read_text()
@@ -12,8 +14,8 @@ for product in json.loads(
             schema_version="1.0",
             id=key,
             document_id=key,
-            source=dict(connector="products", external_id=key),
+            source=SourceV1(connector="products", external_id=key),
             page_content=product["description"],
-            metadata=dict(category=product["category"]),
+            metadata=ChunkMetadataV1(category=product["category"]),
         ).model_dump_json(exclude_none=True)
     )

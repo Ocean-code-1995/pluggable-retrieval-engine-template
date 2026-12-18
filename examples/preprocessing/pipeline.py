@@ -1,3 +1,5 @@
+"""Coordinate Word generation and passage export outside the engine."""
+
 import argparse
 from pathlib import Path
 
@@ -7,7 +9,8 @@ from .export_chunks import export
 from .generate_documents import build
 
 
-def generate(root):
+def generate(root: Path) -> None:
+    """Regenerate Word fixtures only for manifests marked synthetic."""
     m = load(root)
     if not m.synthetic:
         raise ValueError("Only synthetic datasets may be generated")

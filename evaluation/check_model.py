@@ -3,13 +3,15 @@
 import asyncio
 import math
 import sys
+from pathlib import Path
 
 from retrieval_engine import RetrievalEngine, RetrievalQuery
 from retrieval_engine.adapters.sources.files import records
 from retrieval_engine.domain.retrieval.scoring import similarity
 
 
-async def check(profile):
+async def check(profile: str | Path) -> None:
+    """Check the configured model against synthetic query and document inputs."""
     rows = list(records("examples/data/chunks.json"))
     query = RetrievalQuery("library hours", 3)
     async with RetrievalEngine.from_config(
@@ -22,6 +24,7 @@ async def check(profile):
             reference = {c.id: similarity(mode, vector, v[mode]) for c, v in docs}
             native = await engine.index.search(mode, vector, query)
             for hit in native:
+                assert hit.score is not None
                 assert math.isclose(
                     hit.score, reference[hit.chunk.id], rel_tol=1e-4, abs_tol=1e-5
                 )

@@ -1,17 +1,25 @@
+"""Supply a lexical control for experiments comparing embedding models."""
+
 import math
 import re
 from collections import Counter
 from statistics import mean
 from time import perf_counter
+from typing import Any
 
+from retrieval_engine.domain.documents.chunk import Chunk
 from retrieval_engine.domain.retrieval.scoring import matches
 
 
-def words(text):
+def words(text: str) -> Counter[str]:
+    """Count case-folded word occurrences for BM25 term frequencies."""
     return Counter(re.findall(r"\w+", text.casefold()))
 
 
-def baseline(data, queries, depth):
+def baseline(
+    data: list[Chunk], queries: list[dict[str, Any]], depth: int
+) -> dict[str, object]:
+    """Measure lexical retrieval with the same corpus and depth as vector runs."""
     start = perf_counter()
     docs = [words(c.content) for c in data]
     df = Counter(w for d in docs for w in d)

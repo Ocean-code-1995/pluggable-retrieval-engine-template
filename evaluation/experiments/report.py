@@ -1,11 +1,16 @@
+"""Turn measured resource use and retrieval quality into benchmark tables."""
+
 import csv
 import html
 import json
+from pathlib import Path
+from typing import Any
 
 from .comparison import timing
 
 
-def write(path, rows, resources):
+def write(path: Path, rows: list[dict[str, Any]], resources: dict[str, Any]) -> None:
+    """Write human-readable benchmark comparisons and resource measurements."""
     (path / "metrics.json").write_text(
         json.dumps(dict(experiments=rows, workers=resources), indent=2)
     )
@@ -44,7 +49,8 @@ def write(path, rows, resources):
     print("\n".join(md))
 
 
-def summarize(result):
+def summarize(result: dict[str, Any]) -> dict[str, Any]:
+    """Extract worker measurements used in the comparison report."""
     return {
         k: v for k, v in result.items() if k not in ("rankings", "timings_ms")
     } | timing(result["timings_ms"])

@@ -1,3 +1,5 @@
+"""Validate, insert and search a sample batch through the synchronous SDK."""
+
 import json
 from pathlib import Path
 

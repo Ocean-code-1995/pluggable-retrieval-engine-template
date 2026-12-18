@@ -1,12 +1,18 @@
 """Check the reference files before measuring any model."""
 
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
 from pydantic import Field, TypeAdapter
 from retrieval_contracts.v1 import ChunkV1, DocumentV1
 
-from examples.datasets.schema import Record, load, resolve
+from examples.datasets.schema import Record, load
+from examples.datasets.schema import resolve as resolve
 
 
 class Question(Record):
+    """Describe a reference question, its answerability and filter constraints."""
+
     query_id: str = Field(min_length=1)
     query: str = Field(pattern=r"\S")
     expected_answer: str | None
@@ -15,14 +21,18 @@ class Question(Record):
     filters: dict[str, str] = Field(default_factory=dict)
 
 
-def unique(items, key):
+def unique[T, K](items: Sequence[T], key: Callable[[T], K]) -> dict[K, T]:
+    """Index nonempty records by key and reject missing or repeated identifiers."""
     result = {key(item): item for item in items}
     if not result or None in result or len(result) != len(items):
         raise ValueError("Missing or repeated identifier")
     return result
 
 
-def read_dataset(root):
+def read_dataset(
+    root: Path,
+) -> tuple[list[DocumentV1], list[ChunkV1], list[Question], dict[str, list[str]]]:
+    """Validate source inventory, passage order, provenance and relevance judgments."""
     m = load(root)
     docs = TypeAdapter(list[DocumentV1]).validate_json(
         (root / m.processed.documents).read_bytes()
@@ -47,6 +57,7 @@ def read_dataset(root):
             or c.source.connector != m.name
             or c.source.revision != m.version
             or c.metadata.document != d.metadata.document
+            or d.metadata.document is None
             or c.metadata.language != m.documents.files[d.metadata.document]
         ):
             raise ValueError(f"Provenance mismatch for {c.id}")

@@ -1,24 +1,35 @@
+"""Convert structural Word blocks to stable, heading-aware passage records."""
+
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Iterable, Iterator
 
 from retrieval_contracts.v1 import ChunkV1
+from retrieval_contracts.v1.document import DocumentV1
 
 from examples.connectors.paragraphs import prepare
+from examples.datasets.schema import Processing
+from examples.preprocessing.extract_docx import Block
 
 
 def count(text: str) -> int:
+    """Count word tokens for the deterministic preprocessing example."""
     return len(re.findall(r"\w+", text.casefold()))
 
 
-def slug(text):
+def slug(text: str) -> str:
+    """Normalize heading text into a portable passage identifier component."""
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub("[^a-z0-9]+", "-", ascii_text.lower()).strip("-") or "body"
 
 
-def chunks(document, blocks, policy):
-    sections = {}
-    ordinals = Counter()
+def chunks(
+    document: DocumentV1, blocks: Iterable[Block], policy: Processing
+) -> Iterator[ChunkV1]:
+    """Yield budgeted passages with heading paths and document-wide positions."""
+    sections: dict[tuple[str, ...], int] = {}
+    ordinals: Counter[str] = Counter()
     position = 0
     for block in blocks:
         section = sections.setdefault(block.headings, len(sections) + 1)

@@ -15,12 +15,13 @@ from evaluation.benchmark import corpus
 from retrieval_engine import RetrievalEngine
 from retrieval_engine.domain.documents.chunk import digest
 
-from .exact import Exact
+from .exact import Exact, Packed
 
 
-async def run(profile, dataset, depth, output):
+async def run(profile: str, dataset: str, depth: int, output: str | Path) -> None:
+    """Measure a single model in isolation and save replayable ranked keys."""
     data, queries = corpus(dataset)
-    options = {"index": {"provider": "memory"}}
+    options: dict[str, object] = {"index": {"provider": "memory"}}
     if profile == "bge":
         options["embedding"] = {"representations": ["dense", "sparse", "multivector"]}
     elif profile != "vago":
@@ -42,7 +43,7 @@ async def run(profile, dataset, depth, output):
         load = perf_counter() - start
         encoder = engine.encoder
         start = perf_counter()
-        rows = []
+        rows: list[dict[str, Packed]] = []
         for i in range(0, len(data), 16):
             vectors = await encoder.encode(
                 [c.content for c in data[i : i + 16]], query=False
@@ -61,7 +62,7 @@ async def run(profile, dataset, depth, output):
         del rows, vectors
         elapsed = perf_counter() - start
         timings = []
-        rankings = {mode: [] for mode in indexes}
+        rankings: dict[str, list[list[str]]] = {mode: [] for mode in indexes}
         cpu = process_time()
         for q in queries:
             t = perf_counter()
@@ -92,4 +93,5 @@ async def run(profile, dataset, depth, output):
 
 
 if __name__ == "__main__":
-    asyncio.run(run(*sys.argv[1:]))
+    profile, dataset, depth, output = sys.argv[1:]
+    asyncio.run(run(profile, dataset, int(depth), output))
