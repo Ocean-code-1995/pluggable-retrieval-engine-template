@@ -47,13 +47,24 @@ asyncio_default_fixture_loop_scope="function"
 addopts="--import-mode=importlib"
 testpaths=["tests","packages/retrieval-contracts/tests"]
 [tool.mypy]
-check_untyped_defs=true
-ignore_missing_imports=true
+strict=true
+exclude=["^(data|models|storage|dist|build)/"]
+warn_unreachable=true
+show_error_codes=true
 explicit_package_bases=true
 mypy_path="src:packages/retrieval-contracts/src"
 plugins=["pydantic.mypy"]
 [tool.ruff]
 target-version="py312"
 [tool.ruff.lint]
-select=["F","I","E9","B","ASYNC"]
-ignore=["B008"]
+select=["F","I","E9","B","ASYNC","ANN","D","UP"]
+# Dependency defaults are intentional. The coverage check handles nonempty packages.
+ignore=["B008","D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention="google"
+
+# These providers run in mutually exclusive, optional model environments.
+[[tool.mypy.overrides]]
+module=["FlagEmbedding.*","sentence_transformers.*","huggingface_hub.*"]
+ignore_missing_imports=true

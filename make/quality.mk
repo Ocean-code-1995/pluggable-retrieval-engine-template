@@ -10,10 +10,10 @@ format: ## Format Python files in place
 format-check: ## Check formatting without editing files
 	"$(bin)/ruff" format --check .
 
-typecheck: ## Check engine and contract types
-	"$(bin)/mypy" src packages/retrieval-contracts/src
+typecheck: ## Strictly check all Python packages, examples, scripts and tests
+	"$(bin)/mypy" .
 
-check: lint format-check typecheck ## Run all static checks
+check: lint format-check typecheck docstrings-check ## Run all static checks
 
 ##@ Retrieval handbook
 .PHONY: theory-figures theory-check

@@ -23,6 +23,7 @@ include make/development.mk
 include make/git.mk
 include make/agents.mk
 include make/quality.mk
+include make/documentation.mk
 include make/testing.mk
 include make/datasets.mk
 include make/retrieval.mk
