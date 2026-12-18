@@ -1,5 +1,7 @@
 # Repository conventions
 
+Follow the [Python coding standards](docs/development/python-coding-standards.md). Document every substantive module, class and named function, including private helpers and tests. Annotate parameters and results and run `make check`.
+
 Follow the [architecture rules](docs/architecture/overview.md#dependency-rules) and [contributor checks](CONTRIBUTING.md). Keep provider imports optional and scoped to their adapters. Update tests, schemas and documentation together. Use synthetic data only. Keep credentials and downloaded models outside the repository.
 
 Keep Word parsing and dataset tooling outside the runtime packages. For reference dataset changes, verify the source, prepared files and relevance judgments together with `make dataset-validate`. Keep private datasets under the ignored data/ directory.

@@ -28,7 +28,7 @@ Prepared passages and queries use the same embedding space for each retrieval si
 | [Agents](docs/agents.md) | Seven read-only knowledge tools, capability discovery, source browsing, citation checks, neighboring passages, document metadata and sections over Streamable HTTP or stdio |
 | [Operations](docs/operations.md) | Typed YAML and environment settings, mounted secrets, scoped access, Docker Compose, health checks, request IDs, metrics, duplicate preview and removal, staged rebuilds and rollback |
 | [Evaluation](docs/benchmarks.md) | Synthetic English and German datasets, BM25 baseline, 12 retrieval combinations, relevance and abstention metrics, resource measurements, replay and HTML, CSV, Markdown and JSON reports |
-| [Development](CONTRIBUTING.md) | Modular Make targets, import-boundary tests, schema checks, CI, packaging and an executable [math handbook](docs/theory/README.md) |
+| [Development](CONTRIBUTING.md) | [Strict Python typing and docstrings](docs/development/python-coding-standards.md), modular Make targets, import-boundary tests, schema checks, CI, packaging and an executable [math handbook](docs/theory/README.md) |
 
 The [project skills](AGENTS.md#project-skills) guide coding agents through Git, architecture, documentation and retrieval changes. See [local hooks and CI](CONTRIBUTING.md#git-and-agent-workflows) and the [editable retrieval diagram](docs/architecture/overview.md#three-signal-retrieval).
 

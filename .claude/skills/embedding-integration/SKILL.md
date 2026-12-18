@@ -10,3 +10,5 @@ Read [embedding profiles](../../../docs/operations.md#embeddings). Record the mo
 Expose capabilities through the encoder port. Keep optional dependencies isolated and validate the profile before loading weights. Require review of custom model code. Use separate processes for incompatible dependencies. Do not compare vectors from different spaces.
 
 Check the schema fingerprint and decide whether a fresh collection and reindex are needed. Exercise fixtures with fakes before opt-in model checks. Compare scores using `make check-model PROFILE=configurations/bge.yaml` for the BGE example. Document compute, network access and deployment constraints.
+
+Follow the [Python coding standards](../../../docs/development/python-coding-standards.md). Use the domain vector aliases and document dimensions, normalization, batch order and failures. Keep provider settings imports type-only inside adapters.
